@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Upstream tag to merge (default: newest vX.Y.Z)
+        description: 'Upstream tag to merge (default: newest vX.Y.Z)'
         required: false
 
 permissions:
@@ -21,10 +21,15 @@ jobs:
     if: github.repository != 'aaif-goose/goose'
     runs-on: ubuntu-latest
     steps:
+      # The built-in token cannot push changes to .github/workflows, which upstream
+      # releases often contain. Set a DISTRO_SYNC_TOKEN secret (a fine-grained token
+      # with contents, pull requests and workflows write) to merge those too; it
+      # also lets CI run on the sync pull request.
       - uses: actions/checkout@v4
         with:
           ref: distro
           fetch-depth: 0
+          token: ${{ secrets.DISTRO_SYNC_TOKEN || github.token }}
 
       - name: Pick the upstream tag
         id: tag
@@ -61,7 +66,7 @@ jobs:
       - name: Open a pull request
         if: steps.merge.outputs.clean == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.DISTRO_SYNC_TOKEN || github.token }}
           TAG: ${{ steps.tag.outputs.tag }}
           BRANCH: ${{ steps.merge.outputs.branch }}
         run: |
@@ -84,7 +89,7 @@ jobs:
       - name: Report conflicts
         if: steps.tag.outputs.merged != 'true' && steps.merge.outputs.clean != 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.DISTRO_SYNC_TOKEN || github.token }}
           TAG: ${{ steps.tag.outputs.tag }}
         run: |
           title="Upstream $TAG conflicts with distro"

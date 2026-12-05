@@ -32,6 +32,8 @@ Set `DISTRO_THEME` to `null` in `distro-theme.ts` to get upstream's theme picker
 
 The `distro-upstream-sync` workflow runs every Monday, and on demand from the Actions tab. It merges the newest upstream `vX.Y.Z` tag into a `distro-sync/<tag>` branch and opens a pull request. If the merge conflicts, it opens an issue listing the files instead; on a fork with issues turned off, the run fails and its log lists the files.
 
+Without a `DISTRO_SYNC_TOKEN` secret, the workflow uses the built-in Actions token. That token can't push a merge that changes upstream's `.github/workflows` files, and CI doesn't run on pull requests it opens. Add a fine-grained personal access token for this repository as the `DISTRO_SYNC_TOKEN` Actions secret. Give it Contents, Pull requests and Workflows write.
+
 To merge by hand:
 
 ```bash
