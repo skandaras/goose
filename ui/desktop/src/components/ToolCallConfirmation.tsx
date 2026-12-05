@@ -1,6 +1,7 @@
 import type { ActionRequired } from '../types/message';
 import { defineMessages, useIntl } from '../i18n';
 import { snakeToTitleCase } from '../utils';
+import PermissionReason from './PermissionReason';
 import ToolApprovalButtons from './ToolApprovalButtons';
 import { ToolCallArguments, type ToolCallArgumentValue } from './ToolCallArguments';
 
@@ -36,15 +37,18 @@ export default function ToolConfirmation({
 }: ToolConfirmationProps) {
   const intl = useIntl();
   const data = actionRequiredContent.data as ToolConfirmationData;
-  const { generation, id, toolName, arguments: toolArguments, prompt } = data;
+  const { generation, id, toolName, arguments: toolArguments, prompt, reason } = data;
   const displayName = formatToolName(toolName);
 
   return (
     <div className="goose-message-content bg-background-primary border border-border-primary rounded-2xl overflow-hidden">
       <div className="bg-background-secondary px-4 py-2 text-text-primary">
-        {prompt
-          ? intl.formatMessage(i18n.allowToolCallWithName, { toolName: displayName })
-          : intl.formatMessage(i18n.gooseWouldLikeToCallWithName, { toolName: displayName })}
+        <PermissionReason reason={reason} awaitingDecision={!isClicked} />
+        <div className={reason ? 'text-xs text-text-secondary' : undefined}>
+          {prompt
+            ? intl.formatMessage(i18n.allowToolCallWithName, { toolName: displayName })
+            : intl.formatMessage(i18n.gooseWouldLikeToCallWithName, { toolName: displayName })}
+        </div>
       </div>
       <div className="px-4 pb-2">
         {prompt && <div className="py-2 text-sm text-amber-600 dark:text-amber-400">{prompt}</div>}

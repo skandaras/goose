@@ -113,6 +113,7 @@ export type ActionRequiredData =
       generation?: string;
       id: string;
       prompt?: string | null;
+      reason?: string;
       toolName: string;
     }
   | {
@@ -407,6 +408,7 @@ export interface ToolConfirmationData {
   toolName: string;
   arguments: Record<string, unknown>;
   prompt?: string | null;
+  reason?: string;
 }
 
 export function getAnyToolConfirmationData(message: Message): ToolConfirmationData | undefined {
@@ -428,6 +430,7 @@ export function getAnyToolConfirmationData(message: Message): ToolConfirmationDa
       toolName: actionRequired.data.toolName,
       arguments: actionRequired.data.arguments,
       prompt: actionRequired.data.prompt,
+      reason: actionRequired.data.reason,
     };
   }
 

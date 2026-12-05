@@ -109,9 +109,12 @@ export default function LauncherView() {
         height: LAUNCHER_INPUT_HEIGHT + (run || error ? content.offsetHeight : 0),
         pinned,
       });
+    report();
+    if (typeof ResizeObserver === 'undefined') {
+      return;
+    }
     const observer = new ResizeObserver(report);
     observer.observe(content);
-    report();
     return () => observer.disconnect();
   }, [error, pinned, run]);
 

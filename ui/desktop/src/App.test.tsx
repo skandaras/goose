@@ -173,6 +173,7 @@ const mockElectron = {
   getAllowedExtensions: vi.fn().mockResolvedValue(null),
   platform: 'darwin',
   createChatWindow: vi.fn(),
+  updateLauncher: vi.fn(),
   getSetting: vi.fn().mockResolvedValue(null),
   setSetting: vi.fn().mockResolvedValue(undefined),
 };

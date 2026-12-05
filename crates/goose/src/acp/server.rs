@@ -72,7 +72,7 @@ use futures::stream::{self, BoxStream, StreamExt};
 use oi_kit_agent::mcp::client::GooseMcpHostInfo;
 use oi_kit_providers::errors::ProviderError;
 use rmcp::model::{
-    Annotations as RmcpAnnotations, ImageContent as RmcpImageContent, Role,
+    Annotations as RmcpAnnotations, CallToolRequestParams, ImageContent as RmcpImageContent, Role,
     TextContent as RmcpTextContent,
 };
 use serde::Deserialize;
@@ -96,7 +96,9 @@ use self::tool_calls::conversion::{
     build_initial_tool_call_with_message_meta, build_permission_tool_call_update,
     tool_call_update_fields_from_response, tool_response_meta,
 };
-use self::tool_calls::enrichment::{spawn_chain_summary_enrichment, spawn_tool_title_enrichment};
+use self::tool_calls::enrichment::{
+    spawn_chain_summary_enrichment, spawn_permission_reason_enrichment, spawn_tool_title_enrichment,
+};
 
 mod agent_requests;
 pub use agent_requests::agent_request_schemas;
@@ -1522,6 +1524,7 @@ impl AcpConnection {
                 &self.services.session_manager,
                 session_id.0.as_ref(),
                 tool_request,
+                Some(message.as_concat_text()),
             );
         }
 
@@ -1554,6 +1557,20 @@ impl AcpConnection {
     ) -> Result<(), agent_client_protocol::Error> {
         let cx = cx.clone();
         let session_id = session_id.clone();
+
+        spawn_permission_reason_enrichment(
+            &self.services,
+            ToolCallNotifier::new(&cx, &session_id),
+            &self.services.session_manager,
+            &target.session_id,
+            ToolRequest {
+                id: request.request_id.clone(),
+                tool_call: Ok(CallToolRequestParams::new(request.tool_name.clone())
+                    .with_arguments(request.arguments.clone())),
+                metadata: None,
+                tool_meta: None,
+            },
+        );
 
         let tool_call_update = build_permission_tool_call_update(
             &request.request_id,

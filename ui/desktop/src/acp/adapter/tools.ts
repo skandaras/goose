@@ -7,6 +7,7 @@ import type { Message } from '../../types/message';
 import type { ContentBlock as GooseContentBlock } from '../../types/message';
 import { findMessageForChunk } from './messages';
 import { toolNotificationChange } from './toolNotifications';
+import { applyPermissionReason, getPermissionReason } from './permissions';
 import {
   type AcpChatStateChange,
   type AdapterState,
@@ -61,6 +62,11 @@ export function applyToolCallUpdate(
   state: AdapterState,
   update: ToolCallUpdate
 ): AcpChatStateChange[] {
+  const permissionReason = getPermissionReason(update);
+  if (permissionReason) {
+    return applyPermissionReason(state, update.toolCallId, permissionReason);
+  }
+
   const toolCallState = updateToolCallState(state, update);
   const isFinished = toolCallState.status === 'completed' || toolCallState.status === 'failed';
 

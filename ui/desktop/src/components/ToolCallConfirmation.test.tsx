@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { IntlTestWrapper } from '../i18n/test-utils';
 import type { ActionRequired } from '../types/message';
@@ -57,5 +57,75 @@ describe('ToolCallConfirmation', () => {
 
     expect(screen.getByText(securityPrompt)).toBeInTheDocument();
     expect(screen.getByTestId('approval-buttons')).toBeInTheDocument();
+  });
+
+  describe('permission reason', () => {
+    const withReason = (reason?: string) =>
+      ({
+        ...actionRequiredContent,
+        data: { ...actionRequiredContent.data, reason },
+      }) as ActionRequired & { type: 'actionRequired' };
+
+    it('leads with the generated reason', () => {
+      render(
+        <ToolCallConfirmation
+          sessionId="session-1"
+          isClicked={false}
+          actionRequiredContent={withReason('upload notes for the shared review')}
+        />,
+        { wrapper: IntlTestWrapper }
+      );
+
+      expect(screen.getByTestId('permission-reason')).toHaveTextContent(
+        'upload notes for the shared review'
+      );
+      expect(screen.getByText('Allow Shell?')).toBeInTheDocument();
+    });
+
+    it('never shows more than 40 characters', () => {
+      render(
+        <ToolCallConfirmation
+          sessionId="session-1"
+          isClicked={false}
+          actionRequiredContent={withReason('x'.repeat(60))}
+        />,
+        { wrapper: IntlTestWrapper }
+      );
+
+      expect(screen.getByTestId('permission-reason').textContent).toHaveLength(40);
+    });
+
+    it('shows a placeholder while the reason is pending, then gives up', () => {
+      vi.useFakeTimers();
+      try {
+        render(
+          <ToolCallConfirmation
+            sessionId="session-1"
+            isClicked={false}
+            actionRequiredContent={withReason(undefined)}
+          />,
+          { wrapper: IntlTestWrapper }
+        );
+
+        expect(screen.getByTestId('permission-reason-pending')).toBeInTheDocument();
+        act(() => vi.advanceTimersByTime(5000));
+        expect(screen.queryByTestId('permission-reason-pending')).not.toBeInTheDocument();
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it('shows no placeholder once the call was answered', () => {
+      render(
+        <ToolCallConfirmation
+          sessionId="session-1"
+          isClicked
+          actionRequiredContent={withReason(undefined)}
+        />,
+        { wrapper: IntlTestWrapper }
+      );
+
+      expect(screen.queryByTestId('permission-reason-pending')).not.toBeInTheDocument();
+    });
   });
 });

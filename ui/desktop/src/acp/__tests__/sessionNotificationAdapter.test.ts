@@ -1256,6 +1256,47 @@ describe('createAcpSessionNotificationAdapter', () => {
       });
     });
 
+    it('attaches a generated permission reason to the pending confirmation', () => {
+      const adapter = createAcpSessionNotificationAdapter();
+      const request = permissionRequest(SESSION_ID, 'tool-1', 'Run command', 'build/');
+      adapter.applyPermissionRequest({ generation: 'generation-a', request });
+
+      const messages = expectOnlyMessagesChange(
+        adapter.apply(
+          acpUpdate({
+            ...DEFAULT_TOOL_CALL_UPDATE,
+            _meta: {
+              goose: {
+                permissionReason: 'clear stale build output before rebuilding it all',
+              },
+            },
+          })
+        )
+      );
+
+      expect(firstContent(messages[0])).toMatchObject({
+        type: 'actionRequired',
+        data: {
+          actionType: 'toolConfirmation',
+          id: 'tool-1',
+          reason: 'clear stale build output before rebuildi',
+        },
+      });
+    });
+
+    it('ignores a permission reason without a pending confirmation', () => {
+      const adapter = createAcpSessionNotificationAdapter();
+
+      expect(
+        adapter.apply(
+          acpUpdate({
+            ...DEFAULT_TOOL_CALL_UPDATE,
+            _meta: { goose: { permissionReason: 'check disk usage' } },
+          })
+        )
+      ).toEqual([]);
+    });
+
     it('removes only the matching permission generation when cancelled', () => {
       const adapter = createAcpSessionNotificationAdapter();
       const request = permissionRequest(SESSION_ID, 'tool-1', 'Read file', 'README.md');

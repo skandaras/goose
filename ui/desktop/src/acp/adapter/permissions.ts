@@ -4,6 +4,7 @@ import {
   type AcpChatStateChange,
   type AdapterState,
   DEFAULT_VISIBLE_MESSAGE_METADATA,
+  isRecord,
   messagesChange,
   rawInputToArguments,
   toolIdentity,
@@ -41,6 +42,49 @@ export function applyPermissionRequest(
   });
 
   return messagesChange(state);
+}
+
+export const PERMISSION_REASON_MAX_CHARS = 40;
+
+export function getPermissionReason(update: { _meta?: unknown }): string | undefined {
+  if (!isRecord(update._meta) || !isRecord(update._meta.goose)) {
+    return undefined;
+  }
+  const reason = update._meta.goose.permissionReason;
+  if (typeof reason !== 'string' || !reason.trim()) {
+    return undefined;
+  }
+  return reason.trim().slice(0, PERMISSION_REASON_MAX_CHARS);
+}
+
+/** Attaches a generated reason to the pending approval prompt for this tool call. */
+export function applyPermissionReason(
+  state: AdapterState,
+  toolCallId: string,
+  reason: string
+): AcpChatStateChange[] {
+  let changed = false;
+  state.messages = state.messages.map((message) => {
+    const index = message.content.findIndex(
+      (content) =>
+        content.type === 'actionRequired' &&
+        content.data.actionType === 'toolConfirmation' &&
+        content.data.id === toolCallId
+    );
+    const content = message.content[index];
+    if (
+      !content ||
+      content.type !== 'actionRequired' ||
+      content.data.actionType !== 'toolConfirmation'
+    ) {
+      return message;
+    }
+    changed = true;
+    const nextContent = [...message.content];
+    nextContent[index] = { ...content, data: { ...content.data, reason } };
+    return { ...message, content: nextContent };
+  });
+  return changed ? messagesChange(state) : [];
 }
 
 export function cancelPermissionRequest(

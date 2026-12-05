@@ -14,10 +14,13 @@ use tokio::time::sleep;
 use tracing::warn;
 
 const TOOL_TITLE_SYSTEM_PROMPT: &str =
-    "Summarize this tool call in a short lowercase phrase (3-8 words). \
-     No punctuation. No quotes. Examples: reading project configuration, \
-     checking network connectivity, listing files in src directory";
+    "Say why this tool call is being made, in a short lowercase phrase of at most \
+     40 characters that starts with a verb. Base it on the agent's intent when given. \
+     No punctuation. No quotes. Examples: check disk usage before cleanup, \
+     install deps for the test run, read config to find the port";
 const TOOL_TITLE_ARGUMENTS_MAX_LENGTH: usize = 300;
+const TOOL_TITLE_INTENT_MAX_LENGTH: usize = 300;
+pub(crate) const TOOL_TITLE_MAX_CHARS: usize = 40;
 const TOOL_CHAIN_SUMMARY_SYSTEM_PROMPT: &str =
     "Summarize this sequence of tool calls in a short lowercase phrase \
      (3-8 words). No punctuation. No quotes. \
@@ -32,6 +35,7 @@ pub(crate) async fn generate_tool_title(
     session_manager: &SessionManager,
     session_id: &str,
     tool_request: &ToolRequest,
+    intent: Option<&str>,
 ) -> Option<String> {
     let provider = services.provider(session_id).await.ok()?;
     if provider.manages_own_context() {
@@ -44,6 +48,7 @@ pub(crate) async fn generate_tool_title(
         &model_config,
         session_id,
         tool_request,
+        intent,
     )
     .await?;
     let request_id = &tool_request.id;
@@ -134,6 +139,7 @@ async fn generate_tool_title_with_provider(
     model_config: &ModelConfig,
     session_id: &str,
     tool_request: &ToolRequest,
+    intent: Option<&str>,
 ) -> Option<String> {
     let tool_call = tool_request.tool_call.as_ref().ok()?;
     let name = &tool_call.name;
@@ -152,16 +158,42 @@ async fn generate_tool_title_with_provider(
             }
         })
         .unwrap_or_default();
-    let message = Message::user().with_text(format!("Tool: {name}\nArguments: {args_json}"));
+    let mut user_text = format!("Tool: {name}\nArguments: {args_json}");
+    if let Some(intent) = intent.map(str::trim).filter(|intent| !intent.is_empty()) {
+        user_text.push_str("\nAgent intent: ");
+        user_text.push_str(&safe_truncate(intent, TOOL_TITLE_INTENT_MAX_LENGTH));
+    }
+    let message = Message::user().with_text(user_text);
 
-    complete_label(
+    let label = complete_label(
         provider,
         model_config,
         session_id,
         TOOL_TITLE_SYSTEM_PROMPT,
         &message,
     )
-    .await
+    .await?;
+    clamp_label(&label, TOOL_TITLE_MAX_CHARS)
+}
+
+/// Keeps the first line, drops wrapping quotes and trailing punctuation, and cuts
+/// at the last word boundary within `max_chars` so the label fits approval cards.
+fn clamp_label(label: &str, max_chars: usize) -> Option<String> {
+    let line = label.lines().find(|line| !line.trim().is_empty())?;
+    let cleaned = line
+        .trim()
+        .trim_matches(|c: char| matches!(c, '"' | '\'' | '`'));
+    let clamped = if cleaned.chars().count() <= max_chars {
+        cleaned.to_string()
+    } else {
+        let head: String = cleaned.chars().take(max_chars + 1).collect();
+        match head.rsplit_once(' ') {
+            Some((words, _)) if !words.is_empty() => words.to_string(),
+            _ => head.chars().take(max_chars).collect(),
+        }
+    };
+    let trimmed = clamped.trim_end_matches(|c: char| c.is_ascii_punctuation() || c.is_whitespace());
+    (!trimmed.is_empty()).then(|| trimmed.to_string())
 }
 
 async fn generate_tool_chain_summary_with_provider(
@@ -360,6 +392,7 @@ mod tests {
             &ModelConfig::new("test-model"),
             "session-1",
             tool_request,
+            None,
         )
         .await
     }
@@ -424,8 +457,14 @@ mod tests {
             let model_config = ModelConfig::new("test-model")
                 .with_thinking_effort(oi_kit_providers::thinking::ThinkingEffort::High);
 
-            generate_tool_title_with_provider(&provider, &model_config, "session-1", &request)
-                .await;
+            generate_tool_title_with_provider(
+                &provider,
+                &model_config,
+                "session-1",
+                &request,
+                None,
+            )
+            .await;
 
             assert_eq!(
                 provider.first_model_config().thinking_effort(),
@@ -511,6 +550,7 @@ mod tests {
                 session_manager.as_ref(),
                 &session.id,
                 &tool_request(json!({})),
+                None,
             )
             .await;
 
@@ -590,6 +630,7 @@ mod tests {
                 session_manager.as_ref(),
                 &session.id,
                 &tool_request,
+                None,
             )
             .await;
 
@@ -613,6 +654,64 @@ mod tests {
                 });
 
             assert_eq!(persisted_title, Some("checking project status"));
+        }
+    }
+
+    mod permission_reason {
+        use super::*;
+
+        #[tokio::test]
+        async fn sends_agent_intent_with_the_tool_call() {
+            let provider = MockProvider::new(vec![Ok(Message::assistant().with_text("title"))]);
+            let request = tool_request(json!({"command": "df -h"}));
+
+            generate_tool_title_with_provider(
+                &provider,
+                &ModelConfig::new("test-model"),
+                "session-1",
+                &request,
+                Some("  I'll check free disk space before cleaning the cache.  "),
+            )
+            .await;
+
+            assert_eq!(
+                provider.first_user_message(),
+                "Tool: developer__shell\nArguments: {\"command\":\"df -h\"}\n\
+                 Agent intent: I'll check free disk space before cleaning the cache.",
+            );
+        }
+
+        #[tokio::test]
+        async fn clamps_long_titles_to_forty_characters() {
+            let provider = MockProvider::new(vec![Ok(Message::assistant()
+                .with_text("\"check free disk space before cleaning the build cache.\""))]);
+
+            let title = generate_with(&provider, &tool_request(json!({}))).await;
+
+            assert_eq!(
+                title.as_deref(),
+                Some("check free disk space before cleaning")
+            );
+        }
+
+        #[test]
+        fn clamp_label_cases() {
+            let cases = [
+                (
+                    "install deps for the test run.",
+                    Some("install deps for the test run"),
+                ),
+                ("`read config`\nextra explanation", Some("read config")),
+                ("\n\n  run tests  ", Some("run tests")),
+                (&"x".repeat(50), Some(&*"x".repeat(40))),
+                ("...", None),
+                ("", None),
+            ];
+            for (input, expected) in cases {
+                let clamped = clamp_label(input, TOOL_TITLE_MAX_CHARS);
+                assert_eq!(clamped.as_deref(), expected, "input: {input:?}");
+                assert!(clamped.is_none_or(|label| label.chars().count() <= TOOL_TITLE_MAX_CHARS));
+            }
         }
     }
 
