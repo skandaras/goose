@@ -2,20 +2,24 @@
   "figmaFile": "https://www.figma.com/design/8VwNEYbFZ4G9agouPwZZuy",
   "components": {
     "ui/desktop/src/components/ChatInput.tsx": {
-      "figmaNodeId": null,
-      "syncedAt": null
+      "figmaNodeId": "31:164",
+      "syncedAt": "e69b7cf77848edee20c829018500dd7ece00b4ca"
+    },
+    "ui/desktop/src/components/ChatInputCard.tsx": {
+      "figmaNodeId": "31:164",
+      "syncedAt": "e69b7cf77848edee20c829018500dd7ece00b4ca"
     },
     "ui/desktop/src/components/GooseMessage.tsx": {
-      "figmaNodeId": null,
-      "syncedAt": null
+      "figmaNodeId": "31:170",
+      "syncedAt": "e69b7cf77848edee20c829018500dd7ece00b4ca"
     },
     "ui/desktop/src/components/LauncherView.tsx": {
       "figmaNodeId": "6:58",
       "syncedAt": "8942eaa7bf59b244d8fe25ab1b13cb08edd21c9e"
     },
     "ui/desktop/src/components/Layout/NavigationPanel.tsx": {
-      "figmaNodeId": null,
-      "syncedAt": null
+      "figmaNodeId": "31:236",
+      "syncedAt": "e69b7cf77848edee20c829018500dd7ece00b4ca"
     },
     "ui/desktop/src/components/ToolApprovalButtons.tsx": {
       "figmaNodeId": "6:32",
@@ -25,53 +29,57 @@
       "figmaNodeId": "6:32",
       "syncedAt": "8942eaa7bf59b244d8fe25ab1b13cb08edd21c9e"
     },
+    "ui/desktop/src/components/ToolCallStatusIndicator.tsx": {
+      "figmaNodeId": "31:235",
+      "syncedAt": "e69b7cf77848edee20c829018500dd7ece00b4ca"
+    },
     "ui/desktop/src/components/ToolCallWithResponse.tsx": {
-      "figmaNodeId": null,
-      "syncedAt": null
+      "figmaNodeId": "31:235",
+      "syncedAt": "e69b7cf77848edee20c829018500dd7ece00b4ca"
     },
     "ui/desktop/src/components/UserMessage.tsx": {
-      "figmaNodeId": null,
-      "syncedAt": null
+      "figmaNodeId": "31:165",
+      "syncedAt": "e69b7cf77848edee20c829018500dd7ece00b4ca"
     },
     "ui/desktop/src/components/ui/BackButton.tsx": {
-      "figmaNodeId": null,
-      "syncedAt": null
+      "figmaNodeId": "29:112",
+      "syncedAt": "e69b7cf77848edee20c829018500dd7ece00b4ca"
     },
     "ui/desktop/src/components/ui/BaseModal.tsx": {
-      "figmaNodeId": null,
-      "syncedAt": null
+      "figmaNodeId": "29:226",
+      "syncedAt": "e69b7cf77848edee20c829018500dd7ece00b4ca"
     },
     "ui/desktop/src/components/ui/ConfirmationModal.tsx": {
-      "figmaNodeId": null,
-      "syncedAt": null
+      "figmaNodeId": "29:226",
+      "syncedAt": "e69b7cf77848edee20c829018500dd7ece00b4ca"
     },
     "ui/desktop/src/components/ui/Diagnostics.tsx": {
-      "figmaNodeId": null,
-      "syncedAt": null
+      "figmaNodeId": "29:226",
+      "syncedAt": "e69b7cf77848edee20c829018500dd7ece00b4ca"
     },
     "ui/desktop/src/components/ui/Expand.tsx": {
-      "figmaNodeId": null,
-      "syncedAt": null
+      "figmaNodeId": "29:100",
+      "syncedAt": "e69b7cf77848edee20c829018500dd7ece00b4ca"
     },
     "ui/desktop/src/components/ui/JsonSchemaForm.tsx": {
-      "figmaNodeId": null,
-      "syncedAt": null
+      "figmaNodeId": "29:226",
+      "syncedAt": "e69b7cf77848edee20c829018500dd7ece00b4ca"
     },
     "ui/desktop/src/components/ui/RecipeWarningModal.tsx": {
-      "figmaNodeId": null,
-      "syncedAt": null
+      "figmaNodeId": "29:226",
+      "syncedAt": "e69b7cf77848edee20c829018500dd7ece00b4ca"
     },
     "ui/desktop/src/components/ui/Select.tsx": {
-      "figmaNodeId": null,
+      "figmaNodeId": "29:74",
       "syncedAt": null
     },
     "ui/desktop/src/components/ui/Stop.tsx": {
-      "figmaNodeId": null,
-      "syncedAt": null
+      "figmaNodeId": "10:323",
+      "syncedAt": "e69b7cf77848edee20c829018500dd7ece00b4ca"
     },
     "ui/desktop/src/components/ui/Tooltip.tsx": {
-      "figmaNodeId": null,
-      "syncedAt": null
+      "figmaNodeId": "29:85",
+      "syncedAt": "e69b7cf77848edee20c829018500dd7ece00b4ca"
     },
     "ui/desktop/src/components/ui/button.tsx": {
       "figmaNodeId": "5:346",
@@ -82,44 +90,44 @@
       "syncedAt": "8942eaa7bf59b244d8fe25ab1b13cb08edd21c9e"
     },
     "ui/desktop/src/components/ui/collapsible.tsx": {
-      "figmaNodeId": null,
-      "syncedAt": null
+      "figmaNodeId": "29:100",
+      "syncedAt": "e69b7cf77848edee20c829018500dd7ece00b4ca"
     },
     "ui/desktop/src/components/ui/dialog.tsx": {
-      "figmaNodeId": null,
-      "syncedAt": null
+      "figmaNodeId": "29:226",
+      "syncedAt": "e69b7cf77848edee20c829018500dd7ece00b4ca"
     },
     "ui/desktop/src/components/ui/dropdown-menu.tsx": {
-      "figmaNodeId": null,
-      "syncedAt": null
+      "figmaNodeId": "29:28",
+      "syncedAt": "e69b7cf77848edee20c829018500dd7ece00b4ca"
     },
     "ui/desktop/src/components/ui/icons.tsx": {
-      "figmaNodeId": null,
-      "syncedAt": null
+      "figmaNodeId": "10:323",
+      "syncedAt": "e69b7cf77848edee20c829018500dd7ece00b4ca"
     },
     "ui/desktop/src/components/ui/input.tsx": {
       "figmaNodeId": "5:355",
       "syncedAt": "8942eaa7bf59b244d8fe25ab1b13cb08edd21c9e"
     },
     "ui/desktop/src/components/ui/scroll-area.tsx": {
-      "figmaNodeId": null,
-      "syncedAt": null
+      "figmaNodeId": "29:105",
+      "syncedAt": "e69b7cf77848edee20c829018500dd7ece00b4ca"
     },
     "ui/desktop/src/components/ui/skeleton.tsx": {
-      "figmaNodeId": null,
-      "syncedAt": null
+      "figmaNodeId": "29:101",
+      "syncedAt": "e69b7cf77848edee20c829018500dd7ece00b4ca"
     },
     "ui/desktop/src/components/ui/switch.tsx": {
       "figmaNodeId": "5:364",
       "syncedAt": "8942eaa7bf59b244d8fe25ab1b13cb08edd21c9e"
     },
     "ui/desktop/src/components/ui/tabs.tsx": {
-      "figmaNodeId": null,
-      "syncedAt": null
+      "figmaNodeId": "29:75",
+      "syncedAt": "e69b7cf77848edee20c829018500dd7ece00b4ca"
     },
     "ui/desktop/src/distro/icons/glyphs.json": {
       "figmaNodeId": "10:323",
-      "syncedAt": "8942eaa7bf59b244d8fe25ab1b13cb08edd21c9e"
+      "syncedAt": "e69b7cf77848edee20c829018500dd7ece00b4ca"
     }
   }
 }
