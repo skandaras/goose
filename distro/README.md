@@ -49,7 +49,10 @@ Then:
 3. Run the desktop checks: `pnpm run typecheck`, `pnpm run lint:check` and `pnpm test` in `ui/desktop`. For Rust changes, also run `cargo fmt` and `cargo clippy --all-targets -- -D warnings`.
 4. Push. Never force-push `distro`.
 
-Upstream's release, publish and docs workflows don't apply to this fork. Turn them off under **Settings → Actions → General**, or one by one from each workflow's page in the Actions tab. Most fail without upstream's secrets anyway, and most scheduled ones check that they run on upstream.
+Upstream's release, publish and docs workflows don't apply to this fork. Most fail without upstream's secrets anyway, and most scheduled ones check that they run on upstream. To keep the rest from running:
+
+- Under **Settings → Actions → General → Actions permissions**, choose **Allow <owner> actions and reusable workflows**. Upstream workflows use `actions/checkout` and marketplace actions, so they fail at setup instead of running. The sync workflow uses only `git` and `gh`, so it still runs.
+- To stop the failed runs from showing up at all, disable the workflows that still trigger on this fork from each one's page in the Actions tab (**⋯ → Disable workflow**): `new-model-check`, `buzz-automation`, `pr-website-preview`, `take`, and the tag- and release-triggered ones.
 
 ## Upstream files changed
 

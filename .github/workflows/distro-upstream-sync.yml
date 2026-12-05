@@ -25,11 +25,13 @@ jobs:
       # releases often contain. Set a DISTRO_SYNC_TOKEN secret (a fine-grained token
       # with contents, pull requests and workflows write) to merge those too; it
       # also lets CI run on the sync pull request.
-      - uses: actions/checkout@v4
-        with:
-          ref: distro
-          fetch-depth: 0
-          token: ${{ secrets.DISTRO_SYNC_TOKEN || github.token }}
+      # Plain git rather than actions/checkout, so the workflow still runs when the
+      # repository only allows its owner's actions.
+      - name: Check out distro
+        env:
+          TOKEN: ${{ secrets.DISTRO_SYNC_TOKEN || github.token }}
+          REPO: ${{ github.repository }}
+        run: git clone --quiet --branch distro "https://x-access-token:${TOKEN}@github.com/${REPO}.git" .
 
       - name: Pick the upstream tag
         id: tag
