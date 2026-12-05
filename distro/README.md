@@ -21,8 +21,8 @@ Rules for working on the fork are in [`DISTRO_RULES.md`](../DISTRO_RULES.md).
 | `distro/scripts/build-glyphs.py` | Draws the glyph set and writes `ui/desktop/src/distro/icons/glyphs.json` |
 | `ui/desktop/src/theme/distro-theme.ts` | Void colour, type and shadow tokens, and `DISTRO_THEME` |
 | `ui/desktop/src/styles/distro.css` | Fonts, shapes, triangle marks, lattice, accessibility fallbacks |
-| `ui/desktop/src/distro/` | Glyph component, glyph data and the bundled Sora and JetBrains Mono fonts (OFL) |
-| `ui/desktop/distro/vite-overrides.mts` | Vite plugin that swaps lucide and the app's icon files for glyphs |
+| `ui/desktop/src/distro/` | Glyph component and data, the triangle presence mark, and the bundled Sora and JetBrains Mono fonts (OFL) |
+| `ui/desktop/distro/vite-overrides.mts` | Vite plugin that swaps lucide and the app's icon files for glyphs, and the goose loading animation for the presence mark |
 | `ui/desktop/distro/harness/` | A page of restyled components, and `check.mjs` to screenshot it and run axe-core |
 | `.github/workflows/distro-upstream-sync.yml` | Weekly upstream merge into a pull request |
 
