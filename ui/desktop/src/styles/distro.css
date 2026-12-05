@@ -452,6 +452,64 @@
       no-repeat;
 }
 
+/* Presence: six triangles light in turn, each fading behind the next. Not
+   scoped to Void, because the component swap applies whatever the theme. */
+.distro-presence {
+  --presence-lit: var(--color-ring-secondary);
+  --presence-unlit: var(--color-border-tertiary);
+  flex-shrink: 0;
+}
+.distro-presence[data-variant='streaming'] {
+  --presence-lit: var(--color-ring-primary);
+}
+.distro-presence path {
+  fill: var(--presence-unlit);
+  stroke: var(--color-background-primary);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+  animation: distro-presence-step calc(var(--presence-step) * 6) linear infinite;
+  animation-delay: calc(var(--presence-step) * var(--i));
+}
+.distro-presence[data-variant='waiting'] path {
+  animation: none;
+}
+.distro-presence[data-variant='waiting'] path:first-child {
+  fill: var(--presence-lit);
+  animation: distro-presence-wait 1.6s ease-in-out infinite;
+}
+@keyframes distro-presence-step {
+  0% {
+    fill: var(--presence-lit);
+  }
+  34%,
+  100% {
+    fill: var(--presence-unlit);
+  }
+}
+@keyframes distro-presence-wait {
+  50% {
+    opacity: 0.4;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .distro-presence path,
+  .distro-presence[data-variant='waiting'] path:first-child {
+    animation: none !important;
+  }
+  .distro-presence path:first-child {
+    fill: var(--presence-lit);
+  }
+}
+@media (forced-colors: active) {
+  .distro-presence path {
+    fill: GrayText;
+    stroke: Canvas;
+  }
+  .distro-presence path:first-child {
+    fill: CanvasText;
+  }
+}
+
 /* ─── Accessibility ──────────────────────────────────────────────────────── */
 
 @media (prefers-contrast: more) {

@@ -32,6 +32,8 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../src/components/ui/tabs';
 import ToolCallConfirmation from '../../src/components/ToolCallConfirmation';
 import type { ActionRequired } from '../../src/types/message';
+import LoadingGoose from '../../src/components/LoadingGoose';
+import { ChatState } from '../../src/types/chatState';
 
 applyThemeTokens('void');
 
@@ -182,6 +184,14 @@ function Harness() {
           </ul>
           <hr />
           <p>Nothing was deleted.</p>
+        </div>
+      </Section>
+
+      <Section title="Presence">
+        <div className="flex gap-8">
+          <LoadingGoose chatState={ChatState.Thinking} />
+          <LoadingGoose chatState={ChatState.Streaming} />
+          <LoadingGoose chatState={ChatState.WaitingForUserInput} />
         </div>
       </Section>
 

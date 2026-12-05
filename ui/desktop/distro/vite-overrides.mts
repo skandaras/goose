@@ -7,6 +7,8 @@
  * - The app's own icon files (components/icons/*.tsx and the tool-call icons)
  *   resolve to a generated module exporting the glyph under both the default
  *   export and the file's name, sized like the original SVG.
+ * - The goose loading animations (AnimatedIcons, FlyingBird) resolve to the
+ *   triangle presence mark in src/distro/Presence.tsx.
  *
  * Used by vite.renderer.config.mts and vitest.config.ts.
  */
@@ -24,8 +26,17 @@ const localIconDirs = [
   path.join(desktop, 'src/components/icons/toolcalls'),
 ];
 
+const presenceModule = JSON.stringify(path.join(desktop, 'src/distro/Presence.tsx'));
+const fileOverrides: Record<string, string> = {
+  [path.join(desktop, 'src/components/AnimatedIcons.tsx')]:
+    `export { default } from ${presenceModule};`,
+  [path.join(desktop, 'src/components/FlyingBird.tsx')]:
+    `export { StreamingPresence as default } from ${presenceModule};`,
+};
+
 const LUCIDE_ID = '\0distro:lucide-react';
 const LOCAL_PREFIX = '\0distro:icon:';
+const FILE_PREFIX = '\0distro:file:';
 
 export function distroOverrides(): Plugin {
   const aliases: Record<string, string> = JSON.parse(readFileSync(glyphData, 'utf8')).aliases;
@@ -71,6 +82,7 @@ export function distroOverrides(): Plugin {
       const resolved = await this.resolve(source, importer, { ...options, skipSelf: true });
       if (!resolved) return null;
       const file = resolved.id.split('?')[0];
+      if (file in fileOverrides) return FILE_PREFIX + file;
       const name = path.basename(file, '.tsx');
       if (localIconDirs.includes(path.dirname(file)) && name in aliases) {
         return LOCAL_PREFIX + file;
@@ -80,6 +92,7 @@ export function distroOverrides(): Plugin {
     load(id) {
       if (id === LUCIDE_ID) return lucideModule();
       if (id.startsWith(LOCAL_PREFIX)) return localModule(id.slice(LOCAL_PREFIX.length));
+      if (id.startsWith(FILE_PREFIX)) return fileOverrides[id.slice(FILE_PREFIX.length)];
       return null;
     },
   };
