@@ -39,8 +39,11 @@ def main() -> int:
             findings.append((path, "removed from code; remove or archive it in Figma"))
             continue
         sha = entry.get("syncedAt")
-        if not sha or not entry.get("figmaNodeId"):
+        if not entry.get("figmaNodeId"):
             findings.append((path, "not in Figma yet"))
+            continue
+        if not sha:
+            findings.append((path, "in Figma, code not restyled to match yet"))
         elif not commit_exists(sha):
             findings.append((path, f"sync commit {sha[:10]} not fetched; fetch more history to check"))
         elif changed_since(path, sha):

@@ -10,7 +10,7 @@
       "syncedAt": null
     },
     "ui/desktop/src/components/LauncherView.tsx": {
-      "figmaNodeId": null,
+      "figmaNodeId": "6:58",
       "syncedAt": null
     },
     "ui/desktop/src/components/Layout/NavigationPanel.tsx": {
@@ -22,7 +22,7 @@
       "syncedAt": null
     },
     "ui/desktop/src/components/ToolCallConfirmation.tsx": {
-      "figmaNodeId": null,
+      "figmaNodeId": "6:32",
       "syncedAt": null
     },
     "ui/desktop/src/components/ToolCallWithResponse.tsx": {
@@ -74,11 +74,11 @@
       "syncedAt": null
     },
     "ui/desktop/src/components/ui/button.tsx": {
-      "figmaNodeId": null,
+      "figmaNodeId": "5:346",
       "syncedAt": null
     },
     "ui/desktop/src/components/ui/card.tsx": {
-      "figmaNodeId": null,
+      "figmaNodeId": "5:365",
       "syncedAt": null
     },
     "ui/desktop/src/components/ui/collapsible.tsx": {
@@ -98,7 +98,7 @@
       "syncedAt": null
     },
     "ui/desktop/src/components/ui/input.tsx": {
-      "figmaNodeId": null,
+      "figmaNodeId": "5:355",
       "syncedAt": null
     },
     "ui/desktop/src/components/ui/scroll-area.tsx": {
@@ -110,7 +110,7 @@
       "syncedAt": null
     },
     "ui/desktop/src/components/ui/switch.tsx": {
-      "figmaNodeId": null,
+      "figmaNodeId": "5:364",
       "syncedAt": null
     },
     "ui/desktop/src/components/ui/tabs.tsx": {
