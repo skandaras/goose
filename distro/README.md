@@ -30,16 +30,28 @@ Set `DISTRO_THEME` to `null` in `distro-theme.ts` to get upstream's theme picker
 
 ## Building and installing
 
-The fork has no published releases: build it yourself. On Linux (see `BUILDING_LINUX.md` for the packages to install first):
+The fork has no published releases: build it yourself. Install the build packages listed in `BUILDING_LINUX.md` for your distribution (plus `rpm-build` for an RPM), then:
 
 ```bash
 source bin/activate-hermit
 just release-binary
-cd ui/desktop && pnpm install && pnpm run make --targets=@electron-forge/maker-deb
-sudo dpkg -i out/make/deb/x64/goose_*.deb
+cd ui/desktop
+pnpm install --frozen-lockfile
+echo '%_build_id_links none' > ~/.rpmmacros
+pnpm run make --targets=@electron-forge/maker-rpm
 ```
 
-The package is named `Goose` like upstream's, so installing it replaces an upstream `.deb` or `.rpm` in place; there is nothing to uninstall first. Settings, providers and sessions live in `~/.config/goose` and `~/.local/share/goose`, and carry over. If upstream came from Flatpak or a zip, remove that copy so only one Goose is on the menu. Then run `distro/install.sh` for the blacklist hook and `goose-rofi`.
+That gives `out/make/rpm/x64/Goose-<version>-1.x86_64.rpm` (use `--targets=@electron-forge/maker-deb` for a `.deb`). The Rust build takes about 20 minutes the first time.
+
+Install it over the upstream package. On openSUSE:
+
+```bash
+sudo zypper install --allow-unsigned-rpm --oldpackage --force ./out/make/rpm/x64/Goose-*.x86_64.rpm
+```
+
+On Fedora, `sudo dnf install ./out/make/rpm/x64/Goose-*.x86_64.rpm`, or `sudo rpm -Uvh --replacepkgs --oldpackage` when the installed upstream version is the same or newer. On Debian or Ubuntu, `sudo dpkg -i out/make/deb/x64/goose_*.deb`.
+
+The package is named `Goose` like upstream's, so it replaces an upstream `.rpm` or `.deb` in place; there is nothing to uninstall first. Settings, providers and sessions live in `~/.config/goose` and `~/.local/share/goose`, and carry over. If upstream came from Flatpak or a zip, remove that copy so only one Goose is on the menu. Then run `distro/install.sh` for the blacklist hook and `goose-rofi`.
 
 Auto-update is off in the fork (`UPDATES_ENABLED` in `ui/desktop/src/updates.ts`): rebuild after merging an upstream release instead.
 

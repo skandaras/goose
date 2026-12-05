@@ -224,7 +224,8 @@
   box-shadow: var(--shadow-pressed-sm);
   border-radius: var(--border-radius-md);
 }
-[data-theme='void'] :is([data-slot='input'], textarea):focus-visible {
+[data-theme='void']
+  :is([data-slot='input'], textarea:not([class*='bg-transparent'])):focus-visible {
   border-color: var(--color-ring-primary);
   box-shadow:
     var(--shadow-pressed-sm),
@@ -367,6 +368,14 @@
 [data-theme='void'] [data-slot='chat-input-card'] {
   border-radius: var(--border-radius-lg);
   box-shadow: var(--shadow-md);
+}
+
+/* The chat text area has no well of its own: the card shows focus instead. */
+[data-theme='void'] [data-slot='chat-input-card']:has(textarea:focus-visible) {
+  border-color: var(--color-ring-primary);
+  box-shadow:
+    var(--shadow-md),
+    0 0 0 1px var(--color-ring-primary);
 }
 
 /* Send turns mint once there is something to send; Stop stays tertiary. */
