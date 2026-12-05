@@ -13,7 +13,7 @@
 #
 # Runs without a session file and with stdin closed, so a tool call that needs
 # approval is declined instead of waiting. Use the desktop launcher
-# (goose-desktop --launcher) for prompts that need to run tools.
+# (Goose --launcher) for prompts that need to run tools.
 set -euo pipefail
 
 mode="rofi"

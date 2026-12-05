@@ -4,7 +4,7 @@ A fork of [aaif-goose/goose](https://github.com/aaif-goose/goose) on the `distro
 
 - **Void**, a single dark neumorphic theme built on a 60° triangle grid, with its own line-art glyph icons. Figma is the source of truth: https://www.figma.com/design/8VwNEYbFZ4G9agouPwZZuy
 - **A command blacklist hook** that blocks recursive deletes, disk wipes and similar shell commands in every project.
-- **A quick launcher**: `goose-desktop --launcher` answers inline, and `distro/bin/goose-rofi` asks goose from rofi.
+- **A quick launcher**: `Goose --launcher` answers inline, and `distro/bin/goose-rofi` asks goose from rofi.
 - **Short approval reasons**: tool approval prompts carry a reason of 40 characters or fewer.
 
 Rules for working on the fork are in [`DISTRO_RULES.md`](../DISTRO_RULES.md).
@@ -27,6 +27,21 @@ Rules for working on the fork are in [`DISTRO_RULES.md`](../DISTRO_RULES.md).
 | `.github/workflows/distro-upstream-sync.yml` | Weekly upstream merge into a pull request |
 
 Set `DISTRO_THEME` to `null` in `distro-theme.ts` to get upstream's theme picker back. Everything in `distro.css` is scoped to `[data-theme='void']`.
+
+## Building and installing
+
+The fork has no published releases: build it yourself. On Linux (see `BUILDING_LINUX.md` for the packages to install first):
+
+```bash
+source bin/activate-hermit
+just release-binary
+cd ui/desktop && pnpm install && pnpm run make --targets=@electron-forge/maker-deb
+sudo dpkg -i out/make/deb/x64/goose_*.deb
+```
+
+The package is named `Goose` like upstream's, so installing it replaces an upstream `.deb` or `.rpm` in place; there is nothing to uninstall first. Settings, providers and sessions live in `~/.config/goose` and `~/.local/share/goose`, and carry over. If upstream came from Flatpak or a zip, remove that copy so only one Goose is on the menu. Then run `distro/install.sh` for the blacklist hook and `goose-rofi`.
+
+Auto-update is off in the fork (`UPDATES_ENABLED` in `ui/desktop/src/updates.ts`): rebuild after merging an upstream release instead.
 
 ## Syncing from upstream
 
@@ -81,6 +96,7 @@ Keep this table current. Each edit should stay small, so upstream merges stay ea
 | `ui/desktop/src/components/ChatInputCard.tsx` | `data-slot="chat-input-card"` | Hook for `distro.css` |
 | `ui/desktop/src/components/ToolCallStatusIndicator.tsx` | `data-tool-status` | Hexagon status mark |
 | `ui/desktop/src/components/ui/Diagnostics.tsx` | `distro-facet` class | Facet shape, like the other dialogs |
+| `ui/desktop/src/updates.ts` | `UPDATES_ENABLED = false` | The updater installs upstream's releases, which would replace the fork |
 | `ui/desktop/src/styles/main.css` | `@import './distro.css'` | Theme layer |
 | `ui/desktop/vite.renderer.config.mts`, `ui/desktop/vitest.config.ts` | Add `distroOverrides()` | Glyph icon swap |
 | `ui/desktop/src/App.test.tsx`, `ui/desktop/src/acp/__tests__/sessionNotificationAdapter.test.ts`, `ui/desktop/src/components/ToolCallConfirmation.test.tsx` | Cover the reason and the launcher | Tests for the changes above |
