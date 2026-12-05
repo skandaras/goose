@@ -8,6 +8,7 @@ Reports only; always exits 0 so upstream merges are never blocked.
 """
 
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -15,6 +16,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "distro" / "design-system.json"
 UI_DIR = "ui/desktop/src/components/ui"
+SRC_DIR = ROOT / "ui/desktop/src"
+GLYPHS = SRC_DIR / "distro/icons/glyphs.json"
+LUCIDE_IMPORT = re.compile(r"import\s*\{([^}]*)\}\s*from\s*'lucide-react'")
 
 
 def git(*args: str) -> subprocess.CompletedProcess:
@@ -27,6 +31,21 @@ def commit_exists(sha: str) -> bool:
 
 def changed_since(path: str, sha: str) -> bool:
     return git("diff", "--quiet", sha, "HEAD", "--", path).returncode != 0
+
+
+def lucide_without_glyph() -> list[str]:
+    """Lucide icons the app imports that the glyph set does not cover yet."""
+    aliases = json.loads(GLYPHS.read_text())["aliases"]
+    names: set[str] = set()
+    for file in SRC_DIR.rglob("*.ts*"):
+        if ".test." in file.name:
+            continue
+        for match in LUCIDE_IMPORT.finditer(file.read_text()):
+            for part in match.group(1).split(","):
+                name = part.strip().removeprefix("type ").split(" as ")[0].strip()
+                if name and name[0].isupper() and not name.startswith("Lucide"):
+                    names.add(name)
+    return sorted(n for n in names if n not in aliases)
 
 
 def main() -> int:
@@ -54,6 +73,12 @@ def main() -> int:
         if rel.endswith(".test.tsx") or rel in components:
             continue
         findings.append((rel, "new component, not in distro/design-system.json"))
+
+    missing_glyphs = lucide_without_glyph()
+    if missing_glyphs:
+        print(f"{len(missing_glyphs)} lucide icon(s) have no Void glyph yet (they render as lucide):")
+        print("  " + ", ".join(missing_glyphs))
+        print("  Draw them in distro/scripts/build-glyphs.py and add them to the Figma Glyph set.\n")
 
     if not findings:
         print("Design system is in sync with Figma.")

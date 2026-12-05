@@ -11,19 +11,19 @@
     },
     "ui/desktop/src/components/LauncherView.tsx": {
       "figmaNodeId": "6:58",
-      "syncedAt": null
+      "syncedAt": "8942eaa7bf59b244d8fe25ab1b13cb08edd21c9e"
     },
     "ui/desktop/src/components/Layout/NavigationPanel.tsx": {
       "figmaNodeId": null,
       "syncedAt": null
     },
     "ui/desktop/src/components/ToolApprovalButtons.tsx": {
-      "figmaNodeId": null,
-      "syncedAt": null
+      "figmaNodeId": "6:32",
+      "syncedAt": "8942eaa7bf59b244d8fe25ab1b13cb08edd21c9e"
     },
     "ui/desktop/src/components/ToolCallConfirmation.tsx": {
       "figmaNodeId": "6:32",
-      "syncedAt": null
+      "syncedAt": "8942eaa7bf59b244d8fe25ab1b13cb08edd21c9e"
     },
     "ui/desktop/src/components/ToolCallWithResponse.tsx": {
       "figmaNodeId": null,
@@ -75,11 +75,11 @@
     },
     "ui/desktop/src/components/ui/button.tsx": {
       "figmaNodeId": "5:346",
-      "syncedAt": null
+      "syncedAt": "8942eaa7bf59b244d8fe25ab1b13cb08edd21c9e"
     },
     "ui/desktop/src/components/ui/card.tsx": {
       "figmaNodeId": "5:365",
-      "syncedAt": null
+      "syncedAt": "8942eaa7bf59b244d8fe25ab1b13cb08edd21c9e"
     },
     "ui/desktop/src/components/ui/collapsible.tsx": {
       "figmaNodeId": null,
@@ -99,7 +99,7 @@
     },
     "ui/desktop/src/components/ui/input.tsx": {
       "figmaNodeId": "5:355",
-      "syncedAt": null
+      "syncedAt": "8942eaa7bf59b244d8fe25ab1b13cb08edd21c9e"
     },
     "ui/desktop/src/components/ui/scroll-area.tsx": {
       "figmaNodeId": null,
@@ -111,11 +111,15 @@
     },
     "ui/desktop/src/components/ui/switch.tsx": {
       "figmaNodeId": "5:364",
-      "syncedAt": null
+      "syncedAt": "8942eaa7bf59b244d8fe25ab1b13cb08edd21c9e"
     },
     "ui/desktop/src/components/ui/tabs.tsx": {
       "figmaNodeId": null,
       "syncedAt": null
+    },
+    "ui/desktop/src/distro/icons/glyphs.json": {
+      "figmaNodeId": "10:323",
+      "syncedAt": "8942eaa7bf59b244d8fe25ab1b13cb08edd21c9e"
     }
   }
 }

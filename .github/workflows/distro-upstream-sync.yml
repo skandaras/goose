@@ -1,0 +1,102 @@
+# Fork only: merges the newest upstream release tag into a branch off `distro`
+# and opens a pull request, or an issue listing the conflicts. See distro/README.md.
+name: Distro upstream sync
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Upstream tag to merge (default: newest vX.Y.Z)
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  sync:
+    if: github.repository != 'aaif-goose/goose'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: distro
+          fetch-depth: 0
+
+      - name: Pick the upstream tag
+        id: tag
+        env:
+          REQUESTED: ${{ inputs.tag }}
+        run: |
+          git remote add upstream https://github.com/aaif-goose/goose.git
+          git fetch --quiet --no-tags upstream "+refs/tags/v*:refs/tags/v*"
+          tag="${REQUESTED:-$(git tag --list 'v*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -1)}"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if git merge-base --is-ancestor "$tag" HEAD; then
+            echo "distro already contains $tag"
+            echo "merged=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Merge it
+        if: steps.tag.outputs.merged != 'true'
+        id: merge
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="distro-sync/$TAG"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          git switch -c "$branch"
+          if git merge --no-ff --no-edit -m "Merge upstream $TAG into distro" "$TAG"; then
+            echo "clean=true" >> "$GITHUB_OUTPUT"
+          else
+            git diff --name-only --diff-filter=U > conflicts.txt
+            git merge --abort
+          fi
+
+      - name: Open a pull request
+        if: steps.merge.outputs.clean == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+          BRANCH: ${{ steps.merge.outputs.branch }}
+        run: |
+          if gh pr list --head "$BRANCH" --state open --json number --jq 'length' | grep -qv '^0$'; then
+            echo "pull request already open for $BRANCH"
+            exit 0
+          fi
+          git push --force-with-lease origin "$BRANCH"
+          {
+            echo "Merges upstream \`$TAG\` into \`distro\`."
+            echo
+            echo "Before merging: check the files in the \"Upstream files changed\" table in distro/README.md, and update Figma for any component listed below."
+            echo
+            echo '```'
+            python3 distro/scripts/check-design-sync.py
+            echo '```'
+          } > body.md
+          gh pr create --base distro --head "$BRANCH" --title "Merge upstream $TAG" --body-file body.md
+
+      - name: Report conflicts
+        if: steps.tag.outputs.merged != 'true' && steps.merge.outputs.clean != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          title="Upstream $TAG conflicts with distro"
+          if gh issue list --state open --search "in:title \"$title\"" --json number --jq 'length' | grep -qv '^0$'; then
+            exit 0
+          fi
+          {
+            echo "Merging upstream \`$TAG\` into \`distro\` conflicts in:"
+            echo
+            sed 's/^/- /' conflicts.txt
+            echo
+            echo "Merge it locally as described in distro/README.md."
+          } > body.md
+          # Forks have issues turned off by default; fail the run so the conflict still shows.
+          gh issue create --title "$title" --body-file body.md || { cat body.md; exit 1; }
