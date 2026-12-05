@@ -1,10 +1,11 @@
 import React, { createContext, useContext, useEffect, useState, useCallback, useMemo } from 'react';
 import { applyThemeTokens, buildMcpHostStyles, themes } from '../theme/theme-tokens';
 import type { ThemeId, ThemeVariant } from '../theme/theme-tokens';
+import { DISTRO_THEME } from '../theme/distro-theme';
 import { defaultSettings } from '../utils/settings';
 import type { McpUiHostStyles } from '@modelcontextprotocol/ext-apps/app-bridge';
 
-type ThemePreference = 'light' | 'dark' | 'aura' | 'system';
+type ThemePreference = ThemeId | 'system';
 type ResolvedTheme = ThemeVariant;
 
 interface ThemeContextValue {
@@ -24,6 +25,7 @@ function getSystemTheme(): ResolvedTheme {
 // Resolve a user preference to a concrete theme id. 'system' picks the light or
 // dark built-in from the OS; named themes (light/dark/aura) map to themselves.
 function resolveThemeId(preference: ThemePreference): ThemeId {
+  if (DISTRO_THEME) return DISTRO_THEME;
   if (preference === 'system') {
     return getSystemTheme();
   }
@@ -44,7 +46,7 @@ interface ThemeProviderProps {
 export function ThemeProvider({ children }: ThemeProviderProps) {
   // Start with light theme to avoid flash, will update once settings load
   const [userThemePreference, setUserThemePreferenceState] = useState<ThemePreference>('light');
-  const [resolvedThemeId, setResolvedThemeId] = useState<ThemeId>('light');
+  const [resolvedThemeId, setResolvedThemeId] = useState<ThemeId>(DISTRO_THEME ?? 'light');
   const resolvedTheme = themes[resolvedThemeId].variant;
   const mcpHostStyles = useMemo(() => buildMcpHostStyles(resolvedThemeId), [resolvedThemeId]);
 

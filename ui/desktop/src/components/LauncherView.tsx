@@ -175,7 +175,7 @@ export default function LauncherView() {
   const modifier = window.electron.platform === 'darwin' ? '⌘' : 'Ctrl';
 
   return (
-    <div className="h-screen w-screen flex flex-col bg-background-primary text-text-primary overflow-hidden border border-border-primary">
+    <div className="distro-facet distro-launcher h-screen w-screen flex flex-col bg-background-primary text-text-primary overflow-hidden border border-border-primary">
       <form onSubmit={handleSubmit} className="shrink-0" style={{ height: LAUNCHER_INPUT_HEIGHT }}>
         <input
           ref={inputRef}

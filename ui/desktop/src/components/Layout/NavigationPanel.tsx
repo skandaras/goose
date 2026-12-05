@@ -106,7 +106,11 @@ const NavRow: React.FC<NavRowProps> = ({ item, active, onClick }) => {
   const intl = useIntl();
   const Icon = item.icon;
   return (
-    <button onClick={onClick} className={navItemClass(active)}>
+    <button
+      onClick={onClick}
+      className={navItemClass(active)}
+      aria-current={active ? 'page' : undefined}
+    >
       <Icon className="w-5 h-5 flex-shrink-0 text-text-secondary" />
       <span className="text-left flex-1 truncate">{getNavItemLabel(item, intl)}</span>
     </button>
@@ -197,6 +201,7 @@ const SessionRow: React.FC<SessionRowProps> = ({
       <TooltipTrigger asChild>
         <div
           onClick={() => !isEditing && onClick()}
+          aria-current={active ? 'page' : undefined}
           className={cn(
             'flex items-center gap-2 px-3 py-1.5 rounded-full cursor-pointer text-sm',
             'hover:bg-background-tertiary/60 transition-colors',

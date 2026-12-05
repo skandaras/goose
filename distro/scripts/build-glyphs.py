@@ -241,6 +241,28 @@ glyph("git-branch", "branch", "M7 7C7 10.6 7 14 7 17", tri_mark((7, 5.9), 3.8, -
 glyph("rocket", "launch", "M14.4 4.6C16.6 3.6 18.8 3.4 20.2 3.6C20.4 5 20.2 7.2 19.2 9.4C17 11.6 14.8 13.8 12.6 16C11.2 14.6 9.8 13.2 8.4 11.8C10.4 9.4 12.4 7 14.4 4.6Z", "M9.6 10.4C8.4 10.4 7 10.6 5.8 10.8C5 11.6 4.2 12.4 3.6 13.2C5 13.4 6.4 13.8 7.8 14", "M13.6 14.4C13.6 15.6 13.4 17 13.2 18.2C12.4 19 11.6 19.8 10.8 20.4C10.6 19 10.2 17.6 10 16.2", "M7 17C6 17.8 5.4 19.2 5.4 20.6C6.8 20.6 8.2 20 9 19", tri_mark((15.6, 8.4), 3.0, -45))
 glyph("puzzle", "extension", "M5 8.4H8.2C7.8 7.8 7.6 7.2 7.6 6.6C7.6 5.4 8.6 4.4 9.8 4.4S12 5.4 12 6.6C12 7.2 11.8 7.8 11.4 8.4H14.8V12C15.4 11.6 16 11.4 16.6 11.4C17.8 11.4 18.8 12.4 18.8 13.6S17.8 15.8 16.6 15.8C16 15.8 15.4 15.6 14.8 15.2V19.6H5Z")
 
+# Messages, sharing and media
+BUBBLE = "M6 4.6H18C19.2 4.6 19.8 5.2 19.8 6.4V14.8C19.8 16 19.2 16.6 18 16.6H10.4L5.6 20.2V16.6C4.8 16.6 4.2 16 4.2 14.8V6.4C4.2 5.2 4.8 4.6 6 4.6Z"
+glyph("message-square", "chat, conversation", BUBBLE)
+glyph("message-square-text", "conversation with messages", BUBBLE, "M8 9C10.6 9 13.4 9 16 9", "M8 12.4C9.8 12.4 11.6 12.4 13.4 12.4")
+glyph("message-square-plus", "new conversation", BUBBLE, "M12 7.6C12 9.6 12 11.6 12 13.6", "M9 10.6C11 10.6 13 10.6 15 10.6")
+glyph("file", "file", FILE, FOLD, tri_mark((12, 14.6), 3.6, -90))
+glyph("folder", "folder", "M4 18.4C3.8 14 3.8 9.6 4 5.2C4 4.6 4.4 4.4 5 4.4H9.4L11.4 6.8H19C19.8 6.8 20 7.2 20 8C20.2 11.4 20.2 15 20 18.4C20 19.2 19.8 19.6 19 19.6H5C4.4 19.6 4 19.2 4 18.4Z", "M4 9.8C9.4 9.6 14.6 9.6 20 9.8")
+glyph("calendar", "date", "M5.4 5.8C9.8 5.6 14.2 5.6 18.6 5.8C19.4 5.8 19.8 6.2 19.8 7C20 11 20 14.8 19.8 18.6C19.8 19.4 19.4 19.8 18.6 19.8C14.2 20 9.8 20 5.4 19.8C4.6 19.8 4.2 19.4 4.2 18.6C4 14.8 4 11 4.2 7C4.2 6.2 4.6 5.8 5.4 5.8Z", "M4.2 10C9.4 9.8 14.6 9.8 19.8 10", "M8.4 3.6V7.4M15.6 3.6V7.4", tri_mark((12, 14.9), 3.4, -90))
+
+
+def link_loop(c):
+    u, v = polar((0, 0), 1, -45), polar((0, 0), 1, 45)
+    return soft_poly([(c[0] + a * 4.4 * u[0] + b * 2.5 * v[0], c[1] + a * 4.4 * u[1] + b * 2.5 * v[1]) for a, b in ((1, 1), (-1, 1), (-1, -1), (1, -1))], 0.45)
+
+
+glyph("link", "link", link_loop((7.6, 16.4)), link_loop((16.4, 7.6)), "M9.8 14.2L14.2 9.8")
+glyph("share", "share", "M8.1 10.8L15.9 6.8M8.1 13.2L15.9 17.2", tri_mark((6, 12), 4.4, 180), tri_mark((18, 5.6), 4.4, 0), tri_mark((18, 18.4), 4.4, 0))
+glyph("activity", "activity, pulse", "M3.6 12H7.6L10 5.6L14 18.4L16.4 12H20.4", flag((3.6, 12), (7.6, 12), 2.6, 1))
+glyph("star", "favourite", soft_poly([polar((12, 12.8), 9.2 if i % 2 == 0 else 3.9, -90 + 36 * i) for i in range(10)], 0.16))
+glyph("keyboard", "keyboard shortcuts", "M4.6 6.2C9.6 6 14.4 6 19.4 6.2C20.2 6.2 20.6 6.6 20.6 7.4C20.8 10.4 20.8 13.6 20.6 16.6C20.6 17.4 20.2 17.8 19.4 17.8C14.4 18 9.6 18 4.6 17.8C3.8 17.8 3.4 17.4 3.4 16.6C3.2 13.6 3.2 10.4 3.4 7.4C3.4 6.6 3.8 6.2 4.6 6.2Z", "M7 9.8H7.8M10.6 9.8H11.4M14.2 9.8H15M17 9.8H17.2", "M8.4 14.2C10.8 14.2 13.2 14.2 15.6 14.2", flag((15.6, 14.2), (8.4, 14.2), 2.4, 1))
+glyph("image", "image", "M5.4 4.4C9.8 4.2 14.2 4.2 18.6 4.4C19.4 4.4 19.8 4.8 19.8 5.6C20 9.8 20 14.2 19.8 18.4C19.8 19.2 19.4 19.6 18.6 19.6C14.2 19.8 9.8 19.8 5.4 19.6C4.6 19.6 4.2 19.2 4.2 18.4C4 14.2 4 9.8 4.2 5.6C4.2 4.8 4.6 4.4 5.4 4.4Z", "M4.4 17L9.6 11.6L13.4 15.4L15.6 13.2L19.6 17.2", tri_mark((15.4, 8.6), 3.0, -90))
+
 ALIASES = {
     "X": "x", "XIcon": "x", "Close": "x",
     "Plus": "plus", "PlusIcon": "plus",
@@ -272,6 +294,11 @@ ALIASES = {
     "Copy": "copy", "Attach": "attach", "Terminal": "terminal",
     "Code2": "code", "CodeXml": "code", "Globe": "globe", "Monitor": "monitor", "Camera": "camera",
     "Brain": "brain", "Numbers": "numbers", "Delegate": "delegate", "Archive": "archive", "Tool": "tool",
+    "Code": "code", "Wrench": "tool",
+    "File": "file", "Folder": "folder", "Calendar": "calendar", "Link": "link", "Share2": "share",
+    "MessageSquare": "message-square", "MessageSquareText": "message-square-text",
+    "MessageSquarePlus": "message-square-plus", "Activity": "activity", "Star": "star",
+    "Keyboard": "keyboard", "Image": "image",
 }
 
 

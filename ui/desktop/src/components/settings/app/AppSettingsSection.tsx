@@ -16,6 +16,7 @@ import UpdateSection from './UpdateSection';
 import { COST_TRACKING_ENABLED, UPDATES_ENABLED } from '../../../updates';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../ui/card';
 import ThemeSelector from '../../GooseSidebar/ThemeSelector';
+import { DISTRO_THEME } from '../../../theme/distro-theme';
 import BlockLogoBlack from './icons/block-lockup_black.png';
 import BlockLogoWhite from './icons/block-lockup_white.png';
 import TelemetrySettings from './TelemetrySettings';
@@ -468,7 +469,7 @@ export default function AppSettingsSection({ scrollToSection }: AppSettingsSecti
         </CardContent>
       </Card>
 
-      <Card className="rounded-lg">
+      <Card className="rounded-lg" hidden={Boolean(DISTRO_THEME)}>
         <CardHeader className="pb-0">
           <CardTitle className="mb-1">{intl.formatMessage(i18n.themeTitle)}</CardTitle>
           <CardDescription>{intl.formatMessage(i18n.themeDesc)}</CardDescription>

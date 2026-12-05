@@ -66,6 +66,7 @@ import {
   readSelectedRecipe,
 } from './desktopFileAccess';
 import { getWindowIconFilename } from './utils/windowIcon';
+import { distroWindowBackground } from './theme/distro-theme';
 
 const windowIconPath = path.join(__dirname, '../images', getWindowIconFilename(process.platform));
 
@@ -1242,6 +1243,7 @@ const createChat = async (
       titleBarStyle: process.platform === 'darwin' ? 'hidden' : 'default',
       trafficLightPosition: process.platform === 'darwin' ? { x: 20, y: 16 } : undefined,
       vibrancy: process.platform === 'darwin' ? 'window' : undefined,
+      backgroundColor: process.platform === 'darwin' ? undefined : distroWindowBackground,
       frame: process.platform !== 'darwin',
       // windowStateKeeper persists the outer window bounds (getBounds), so the
       // window must be restored by outer bounds too. With useContentSize the saved
@@ -1552,7 +1554,7 @@ const createLauncher = () => {
     height: 80,
     frame: false,
     transparent: process.platform === 'darwin',
-    backgroundColor: process.platform === 'darwin' ? '#00000000' : '#ffffff',
+    backgroundColor: process.platform === 'darwin' ? '#00000000' : (distroWindowBackground ?? '#ffffff'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       nodeIntegration: false,

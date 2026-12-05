@@ -3,6 +3,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Settings } from '../utils/settings';
 import { ThemeProvider, useTheme } from './ThemeContext';
 
+// Exercise upstream theme resolution; distro-theme.test.tsx covers the forced theme.
+vi.mock('../theme/distro-theme', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  DISTRO_THEME: null,
+}));
+
 function CurrentTheme() {
   const { userThemePreference, resolvedThemeId } = useTheme();
   return <output>{`${userThemePreference}: ${resolvedThemeId}`}</output>;

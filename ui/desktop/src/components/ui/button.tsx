@@ -91,6 +91,8 @@ const Button = React.forwardRef<
   return (
     <Comp
       data-slot="button"
+      data-variant={variant ?? 'default'}
+      data-shape={shape}
       className={cn(buttonVariants({ variant, size, shape, className }))}
       ref={ref}
       {...props}

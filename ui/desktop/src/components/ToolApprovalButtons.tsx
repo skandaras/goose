@@ -124,7 +124,7 @@ export default function ToolApprovalButtons({ data }: { data: ToolApprovalData }
       <div className="flex items-center gap-2 mt-2">
         <Button
           className="rounded-full"
-          variant="secondary"
+          variant="default"
           onClick={() => handleAction('allow_once')}
         >
           {intl.formatMessage(i18n.allowOnce)}
@@ -138,7 +138,7 @@ export default function ToolApprovalButtons({ data }: { data: ToolApprovalData }
             {intl.formatMessage(i18n.alwaysAllow)}
           </Button>
         )}
-        <Button className="rounded-full" variant="outline" onClick={() => handleAction('deny_once')}>
+        <Button className="rounded-full" variant="ghost" onClick={() => handleAction('deny_once')}>
           {intl.formatMessage(i18n.deny)}
         </Button>
       </div>

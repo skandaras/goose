@@ -5,6 +5,7 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @plugin '@tailwindcss/typography';
+@import './distro.css'; /* distro theme layer, see distro/README.md */
 
 @source '../../index.html';
 @source '../**/*.{js,ts,jsx,tsx}';

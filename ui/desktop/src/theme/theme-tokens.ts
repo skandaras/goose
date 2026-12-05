@@ -18,6 +18,7 @@ import type {
   McpUiStyleVariableKey,
   McpUiStyles,
 } from '@modelcontextprotocol/ext-apps/app-bridge';
+import { DISTRO_THEME, voidTokens } from './distro-theme';
 
 type ThemeTokens = Record<McpUiStyleVariableKey, string>;
 
@@ -277,7 +278,7 @@ export const auraTokens: ThemeTokens = { ...baseTokens, ...auraFontTokens, ...au
 // the token system; `tokens` is the map applied to :root. Adding a future theme
 // is a single entry here plus its token map above.
 // ---------------------------------------------------------------------------
-export type ThemeId = 'light' | 'dark' | 'aura';
+export type ThemeId = 'light' | 'dark' | 'aura' | 'void';
 export type ThemeVariant = 'light' | 'dark';
 
 interface ThemeDefinition {
@@ -289,6 +290,7 @@ export const themes: Record<ThemeId, ThemeDefinition> = {
   light: { variant: 'light', tokens: lightTokens },
   dark: { variant: 'dark', tokens: darkTokens },
   aura: { variant: 'dark', tokens: auraTokens },
+  void: { variant: 'dark', tokens: voidTokens },
 };
 
 // ---------------------------------------------------------------------------
@@ -358,6 +360,7 @@ export function buildMcpHostStyles(themeId: ThemeId = 'light'): McpUiHostStyles 
  * Electron settings store and is applied by ThemeContext once loaded.
  */
 export function getResolvedTheme(): ThemeId {
+  if (DISTRO_THEME) return DISTRO_THEME;
   const useSystem = localStorage.getItem('use_system_theme') !== 'false';
   if (useSystem) {
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -373,8 +376,10 @@ export function getResolvedTheme(): ThemeId {
  */
 export function applyThemeTokens(theme?: ThemeId): void {
   const resolved = theme ?? getResolvedTheme();
-  const { tokens } = themes[resolved] ?? themes.light;
+  const { tokens, variant } = themes[resolved] ?? themes.light;
   const root = document.documentElement;
+  root.dataset.theme = resolved;
+  root.classList.toggle('dark', variant === 'dark');
   for (const [key, value] of Object.entries(tokens)) {
     root.style.setProperty(key, value);
   }
