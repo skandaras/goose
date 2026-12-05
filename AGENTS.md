@@ -130,3 +130,7 @@ Some workspace crates, including those that make up oi-kit, are published to cra
 - UI: ui/desktop/src/main.ts
 - Agent: crates/goose/src/agents/services.rs (`reply`)
 - Agent loop: crates/goose/src/agents/state_machine_builder.rs (the ordered operations), run by crates/goose/src/agents/state_machine/
+
+## Fork rules
+
+This is a fork: also follow `DISTRO_RULES.md`.

@@ -1,0 +1,121 @@
+{
+  "figmaFile": "https://www.figma.com/design/8VwNEYbFZ4G9agouPwZZuy",
+  "components": {
+    "ui/desktop/src/components/ChatInput.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/GooseMessage.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/LauncherView.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/Layout/NavigationPanel.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/ToolApprovalButtons.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/ToolCallConfirmation.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/ToolCallWithResponse.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/UserMessage.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/ui/BackButton.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/ui/BaseModal.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/ui/ConfirmationModal.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/ui/Diagnostics.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/ui/Expand.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/ui/JsonSchemaForm.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/ui/RecipeWarningModal.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/ui/Select.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/ui/Stop.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/ui/Tooltip.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/ui/button.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/ui/card.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/ui/collapsible.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/ui/dialog.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/ui/dropdown-menu.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/ui/icons.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/ui/input.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/ui/scroll-area.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/ui/skeleton.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/ui/switch.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    },
+    "ui/desktop/src/components/ui/tabs.tsx": {
+      "figmaNodeId": null,
+      "syncedAt": null
+    }
+  }
+}

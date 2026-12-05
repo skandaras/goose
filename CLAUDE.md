@@ -1,1 +1,2 @@
 @AGENTS.md
+@DISTRO_RULES.md
