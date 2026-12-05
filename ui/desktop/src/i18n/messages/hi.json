@@ -1748,6 +1748,15 @@
   "launcher.placeholder": {
     "defaultMessage": "goose से कुछ भी पूछें..."
   },
+  "launcher.followUpPlaceholder": {
+    "defaultMessage": "आगे का प्रश्न पूछें, या बंद करने के लिए Enter दबाएँ"
+  },
+  "launcher.hints": {
+    "defaultMessage": "बंद करने के लिए Esc · चैट विंडो में खोलने के लिए {modifier}+Enter"
+  },
+  "launcher.startFailed": {
+    "defaultMessage": "सत्र शुरू नहीं हो सका: {error}"
+  },
   "liveVoice.connecting": {
     "defaultMessage": "Connecting Live voice"
   },

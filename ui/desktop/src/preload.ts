@@ -175,6 +175,7 @@ type ElectronAPI = {
   // Recipe warning functions
   onStartRecipe: (callback: (payload: StartRecipePayload) => void) => () => void;
   closeWindow: () => void;
+  updateLauncher: (state: { height: number; pinned: boolean }) => void;
   hasAcceptedRecipeBefore: (recipe: Recipe) => Promise<boolean>;
   recordRecipeHash: (recipe: Recipe) => Promise<boolean>;
   openDirectoryInExplorer: (directoryPath: string) => Promise<boolean>;
@@ -344,6 +345,8 @@ const electronAPI: ElectronAPI = {
     };
   },
   closeWindow: () => ipcRenderer.send('close-window'),
+  updateLauncher: (state: { height: number; pinned: boolean }) =>
+    ipcRenderer.send('launcher-update', state),
   hasAcceptedRecipeBefore: (recipe: Recipe) =>
     ipcRenderer.invoke('has-accepted-recipe-before', recipe),
   recordRecipeHash: (recipe: Recipe) => ipcRenderer.invoke('record-recipe-hash', recipe),

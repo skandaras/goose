@@ -1748,6 +1748,15 @@
   "launcher.placeholder": {
     "defaultMessage": "gooseに何でも聞いて..."
   },
+  "launcher.followUpPlaceholder": {
+    "defaultMessage": "続けて質問するか、Enter で閉じます"
+  },
+  "launcher.hints": {
+    "defaultMessage": "Esc で閉じる · {modifier}+Enter でチャットウィンドウで開く"
+  },
+  "launcher.startFailed": {
+    "defaultMessage": "セッションを開始できませんでした: {error}"
+  },
   "liveVoice.connecting": {
     "defaultMessage": "Connecting Live voice"
   },

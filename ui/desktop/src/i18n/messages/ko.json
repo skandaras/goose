@@ -1748,6 +1748,15 @@
   "launcher.placeholder": {
     "defaultMessage": "goose에게 무엇이든 물어보세요..."
   },
+  "launcher.followUpPlaceholder": {
+    "defaultMessage": "후속 질문을 입력하거나 Enter를 눌러 닫기"
+  },
+  "launcher.hints": {
+    "defaultMessage": "Esc로 닫기 · {modifier}+Enter로 채팅 창에서 열기"
+  },
+  "launcher.startFailed": {
+    "defaultMessage": "세션을 시작할 수 없습니다: {error}"
+  },
   "liveVoice.connecting": {
     "defaultMessage": "Connecting Live voice"
   },

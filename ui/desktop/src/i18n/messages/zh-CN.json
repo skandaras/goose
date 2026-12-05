@@ -1748,6 +1748,15 @@
   "launcher.placeholder": {
     "defaultMessage": "问 goose 任何问题…"
   },
+  "launcher.followUpPlaceholder": {
+    "defaultMessage": "继续提问，或按 Enter 关闭"
+  },
+  "launcher.hints": {
+    "defaultMessage": "按 Esc 关闭 · 按 {modifier}+Enter 在聊天窗口中打开"
+  },
+  "launcher.startFailed": {
+    "defaultMessage": "无法启动会话：{error}"
+  },
   "liveVoice.connecting": {
     "defaultMessage": "正在连接实时语音"
   },

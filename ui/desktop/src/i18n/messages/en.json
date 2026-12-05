@@ -1823,8 +1823,17 @@
   "keyboardShortcuts.toggleNavigationLabel": {
     "defaultMessage": "Toggle Navigation"
   },
+  "launcher.followUpPlaceholder": {
+    "defaultMessage": "Ask a follow-up, or press Enter to close"
+  },
+  "launcher.hints": {
+    "defaultMessage": "Esc to close · {modifier}+Enter to open in a chat window"
+  },
   "launcher.placeholder": {
     "defaultMessage": "Ask goose anything..."
+  },
+  "launcher.startFailed": {
+    "defaultMessage": "Couldn't start a session: {error}"
   },
   "liveVoice.connecting": {
     "defaultMessage": "Connecting Live voice"

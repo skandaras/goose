@@ -1826,6 +1826,15 @@
   "launcher.placeholder": {
     "defaultMessage": "Vraag goose wat je wilt..."
   },
+  "launcher.followUpPlaceholder": {
+    "defaultMessage": "Stel een vervolgvraag of druk op Enter om te sluiten"
+  },
+  "launcher.hints": {
+    "defaultMessage": "Esc om te sluiten · {modifier}+Enter om in een chatvenster te openen"
+  },
+  "launcher.startFailed": {
+    "defaultMessage": "Kon geen sessie starten: {error}"
+  },
   "liveVoice.connecting": {
     "defaultMessage": "Bezig met verbinden van Live spraak"
   },

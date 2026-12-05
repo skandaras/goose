@@ -1748,6 +1748,15 @@
   "launcher.placeholder": {
     "defaultMessage": "Frag goose irgendetwas..."
   },
+  "launcher.followUpPlaceholder": {
+    "defaultMessage": "Folgefrage stellen oder Enter zum Schließen"
+  },
+  "launcher.hints": {
+    "defaultMessage": "Esc zum Schließen · {modifier}+Enter öffnet ein Chatfenster"
+  },
+  "launcher.startFailed": {
+    "defaultMessage": "Sitzung konnte nicht gestartet werden: {error}"
+  },
   "liveVoice.connecting": {
     "defaultMessage": "Connecting Live voice"
   },

@@ -1748,6 +1748,15 @@
   "launcher.placeholder": {
     "defaultMessage": "Chiedi qualsiasi cosa a goose..."
   },
+  "launcher.followUpPlaceholder": {
+    "defaultMessage": "Fai un'altra domanda o premi Invio per chiudere"
+  },
+  "launcher.hints": {
+    "defaultMessage": "Esc per chiudere · {modifier}+Invio per aprire in una finestra di chat"
+  },
+  "launcher.startFailed": {
+    "defaultMessage": "Impossibile avviare una sessione: {error}"
+  },
   "liveVoice.connecting": {
     "defaultMessage": "Connecting Live voice"
   },

@@ -1748,6 +1748,15 @@
   "launcher.placeholder": {
     "defaultMessage": "goose'a herhangi bir şey sorun..."
   },
+  "launcher.followUpPlaceholder": {
+    "defaultMessage": "Ek bir soru sorun veya kapatmak için Enter'a basın"
+  },
+  "launcher.hints": {
+    "defaultMessage": "Kapatmak için Esc · sohbet penceresinde açmak için {modifier}+Enter"
+  },
+  "launcher.startFailed": {
+    "defaultMessage": "Oturum başlatılamadı: {error}"
+  },
   "liveVoice.connecting": {
     "defaultMessage": "Connecting Live voice"
   },

@@ -1748,6 +1748,15 @@
   "launcher.placeholder": {
     "defaultMessage": "Спросите goose о чем угодно..."
   },
+  "launcher.followUpPlaceholder": {
+    "defaultMessage": "Задайте уточняющий вопрос или нажмите Enter, чтобы закрыть"
+  },
+  "launcher.hints": {
+    "defaultMessage": "Esc — закрыть · {modifier}+Enter — открыть в окне чата"
+  },
+  "launcher.startFailed": {
+    "defaultMessage": "Не удалось начать сеанс: {error}"
+  },
   "liveVoice.connecting": {
     "defaultMessage": "Connecting Live voice"
   },

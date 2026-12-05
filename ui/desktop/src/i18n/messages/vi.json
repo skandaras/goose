@@ -1748,6 +1748,15 @@
   "launcher.placeholder": {
     "defaultMessage": "Hỏi goose bất cứ điều gì..."
   },
+  "launcher.followUpPlaceholder": {
+    "defaultMessage": "Đặt câu hỏi tiếp theo, hoặc nhấn Enter để đóng"
+  },
+  "launcher.hints": {
+    "defaultMessage": "Esc để đóng · {modifier}+Enter để mở trong cửa sổ trò chuyện"
+  },
+  "launcher.startFailed": {
+    "defaultMessage": "Không thể bắt đầu phiên: {error}"
+  },
   "liveVoice.connecting": {
     "defaultMessage": "Connecting Live voice"
   },

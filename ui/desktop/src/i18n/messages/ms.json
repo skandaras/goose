@@ -1748,6 +1748,15 @@
   "launcher.placeholder": {
     "defaultMessage": "Tanya goose apa sahaja..."
   },
+  "launcher.followUpPlaceholder": {
+    "defaultMessage": "Tanya soalan susulan, atau tekan Enter untuk menutup"
+  },
+  "launcher.hints": {
+    "defaultMessage": "Esc untuk menutup · {modifier}+Enter untuk membuka dalam tetingkap sembang"
+  },
+  "launcher.startFailed": {
+    "defaultMessage": "Tidak dapat memulakan sesi: {error}"
+  },
   "liveVoice.connecting": {
     "defaultMessage": "Connecting Live voice"
   },

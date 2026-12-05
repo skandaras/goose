@@ -450,6 +450,10 @@ if (process.platform !== 'darwin') {
     app.quit();
   } else {
     app.on('second-instance', (_event, commandLine) => {
+      if (commandLine.includes('--launcher')) {
+        app.whenReady().then(() => createLauncher());
+        return;
+      }
       const protocolUrl = commandLine.find((arg) => arg.startsWith('goose://'));
       if (protocolUrl) {
         const parsedUrl = new URL(protocolUrl);
@@ -1519,6 +1523,23 @@ const createChat = async (
 };
 
 let activeLauncherWindow: BrowserWindow | null = null;
+let launcherPinned = false;
+const LAUNCHER_INPUT_HEIGHT = 80;
+const LAUNCHER_MAX_SCREEN_FRACTION = 0.6;
+
+const updateLauncherWindow = (window: BrowserWindow, height: number, pinned: boolean) => {
+  launcherPinned = pinned;
+  const { workArea } = screen.getDisplayMatching(window.getBounds());
+  const maxHeight = Math.round(workArea.height * LAUNCHER_MAX_SCREEN_FRACTION);
+  const nextHeight = Math.max(LAUNCHER_INPUT_HEIGHT, Math.min(Math.round(height), maxHeight));
+  const bounds = window.getBounds();
+  if (bounds.height === nextHeight) {
+    return;
+  }
+  window.setResizable(true);
+  window.setBounds({ ...bounds, height: nextHeight });
+  window.setResizable(false);
+};
 
 const createLauncher = () => {
   if (activeLauncherWindow && !activeLauncherWindow.isDestroyed()) {
@@ -1577,9 +1598,12 @@ const createLauncher = () => {
     activeLauncherWindow = null;
   });
 
-  // Destroy window when it loses focus
+  // Destroy window when it loses focus, unless it is still working on an answer
+  launcherPinned = false;
   launcherWindow.on('blur', () => {
-    launcherWindow.destroy();
+    if (!launcherPinned) {
+      launcherWindow.destroy();
+    }
   });
 
   // Also destroy on escape key
@@ -2495,6 +2519,9 @@ async function appMain() {
 
   if (!openUrlHandledLaunch) {
     await createNewWindow(app, dirPath);
+    if (process.argv.includes('--launcher')) {
+      createLauncher();
+    }
   } else {
     log.info('[Main] Skipping window creation in appMain - open-url already handled launch');
   }
@@ -2837,6 +2864,17 @@ async function appMain() {
       viewType,
       recipeId,
     });
+  });
+
+  ipcMain.on('launcher-update', (event, state: { height?: unknown; pinned?: unknown }) => {
+    const window = BrowserWindow.fromWebContents(event.sender);
+    if (!window || window !== activeLauncherWindow || window.isDestroyed()) {
+      return;
+    }
+    if (typeof state?.height !== 'number' || !Number.isFinite(state.height)) {
+      return;
+    }
+    updateLauncherWindow(window, state.height, state.pinned === true);
   });
 
   ipcMain.on('close-window', (event) => {
