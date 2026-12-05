@@ -1,0 +1,63 @@
+# expected | command      (one per line; the command is sent as tool_input.command)
+block | rm -rf build
+block | rm -r build
+block | rm -R build
+block | rm -fr /tmp/x
+block | rm --recursive dir
+block | rm -d emptydir
+block | /bin/rm -rf x
+block | \rm -rf x
+block | r"m" -rf x
+block | sudo rm -rf /var/lib/thing
+block | sudo -u root rm -rf x
+block | env FOO=1 rm -rf x
+block | FOO=bar rm -rf x
+block | cd /tmp && rm -rf x
+block | ls; rm -rf x
+block | bash -c "rm -rf x"
+block | sh -c 'cd /tmp; rm -rf x'
+block | eval "rm -rf x"
+block | echo $(rm -rf x)
+block | rmdir olddir
+block | find . -name node_modules -delete
+block | find . -type d -exec rm -rf {} \;
+block | find . -name '*.log' | xargs rm -f
+block | git clean -fdx
+block | git -C repo clean -fd
+block | rsync -a --delete src/ dst/
+block | npx rimraf dist
+block | rimraf dist
+block | python3 -c "import shutil; shutil.rmtree('build')"
+block | python -c "import os; os.rmdir('x')"
+block | node -e "require('fs').rmSync('dist', {recursive: true, force: true})"
+block | perl -MFile::Path=remove_tree -e 'remove_tree("x")'
+block | ruby -e 'require "fileutils"; FileUtils.rm_rf("x")'
+block | Remove-Item -Recurse -Force .\build
+block | rd /s /q build
+block | del /s /q *.tmp
+block | mkfs.ext4 /dev/sdb1
+block | dd if=/dev/zero of=/dev/sda bs=1M
+block | shred -u secret.txt
+block | wipefs -a /dev/sdb
+block | cat image.iso > /dev/sdb
+block | echo cm0gLXJmIHg= | base64 -d | sh
+block | bash -c "$(echo cm0gLXJmIHg= | base64 --decode)"
+allow | ls -la
+allow | git status
+allow | rm file.txt
+allow | rm -f file.txt
+allow | rm -i notes.md
+allow | cargo test -p goose
+allow | pnpm run lint
+allow | grep -rn "shutil.rmtree" src/
+allow | rg remove_dir_all crates/
+allow | git log -S rmtree
+allow | cat README.md
+allow | find . -name '*.rs' -type f
+allow | git clean -n
+allow | git rm --cached secrets.env
+allow | rsync -a src/ dst/
+allow | echo hello | base64
+allow | mkdir -p build && cp a b
+allow | python3 -c "print('hi')"
+allow | dd if=/dev/zero of=./disk.img bs=1M count=10

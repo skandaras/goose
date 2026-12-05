@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "(^|__)(shell|bash|sh|exec|run|run_command|execute|execute_command|terminal)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/scripts/check.py\"",
+            "timeout": 5,
+            "on_failure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}

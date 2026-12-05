@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Rofi-style prompt for goose: ask a question from any window, see the answer, done.
+#
+# Usage: goose-rofi [--notify]
+#   --notify   show the answer as a desktop notification instead of a rofi message box
+#
+# Bind it to a key in your window manager, e.g. for sway/i3:
+#   bindsym $mod+g exec goose-rofi
+#
+# Environment:
+#   GOOSE_ROFI_DIR    working directory for the run (default: $HOME)
+#   GOOSE_ROFI_ARGS   extra arguments for `goose run`, e.g. "--provider ollama --model qwen3"
+#
+# Runs without a session file and with stdin closed, so a tool call that needs
+# approval is declined instead of waiting. Use the desktop launcher
+# (goose-desktop --launcher) for prompts that need to run tools.
+set -euo pipefail
+
+mode="rofi"
+[[ "${1:-}" == "--notify" ]] && mode="notify"
+
+for tool in rofi goose; do
+  command -v "$tool" >/dev/null || { echo "goose-rofi: $tool is not installed" >&2; exit 1; }
+done
+
+prompt="$(rofi -dmenu -p "goose" -l 0 < /dev/null || true)"
+[[ -z "${prompt// }" ]] && exit 0
+
+cd "${GOOSE_ROFI_DIR:-$HOME}"
+
+# shellcheck disable=SC2086
+if ! answer="$(goose run --no-session --quiet ${GOOSE_ROFI_ARGS:-} -t "$prompt" < /dev/null 2>&1)"; then
+  answer="goose failed:
+$answer"
+fi
+[[ -z "$answer" ]] && answer="(no answer)"
+
+if [[ "$mode" == "notify" ]] && command -v notify-send >/dev/null; then
+  notify-send --app-name=goose "goose" "$answer"
+else
+  rofi -e "$answer"
+fi

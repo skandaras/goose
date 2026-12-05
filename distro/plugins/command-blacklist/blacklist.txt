@@ -1,0 +1,49 @@
+# Command blacklist for the goose PreToolUse hook.
+#
+# One rule per line:   label :: regex
+# - The label is shown to the agent and to you as the block reason.
+# - The regex is Python syntax, case-sensitive unless it starts with (?i).
+# - Each rule is tested against every simple command in the tool call (split on
+#   ; && || | & and newlines, with sudo/env/sh -c wrappers and quotes removed).
+#   A ^ anchor means "the command itself starts with this".
+# - Rules without ^ are also tested against the whole command line, so they can
+#   catch pipelines such as `echo ... | base64 -d | sh`. Commands that only read
+#   or search text (grep, rg, cat, git log, ...) are left out of those checks,
+#   so searching code for `shutil.rmtree` is allowed.
+# Blank lines and lines starting with # are ignored.
+
+# Recursive or directory removal
+recursive or directory rm :: ^rm\s+(.*\s)?(-[a-zA-Z]*[rRd][a-zA-Z]*|--recursive|--dir)(\s|$)
+rmdir :: ^rmdir(\s|$)
+find with -delete :: ^find\s.*\s-delete(\s|$)
+find -exec rm :: ^find\s.*-(exec|execdir|ok)\s+(\S*/)?(rm|rmdir|unlink|shred)(\s|$)
+bulk delete via xargs :: ^xargs\s+(.*\s)?(\S*/)?(rm|rmdir|shred)(\s|$)
+git clean of directories or ignored files :: ^git\s+(.*\s)?clean\s+(.*\s)?-[a-zA-Z]*[dxX]
+rsync --delete :: ^rsync\s.*--delete
+unlink of a directory tree :: ^(rimraf|del-cli|trash-empty)(\s|$)
+npx rimraf :: ^(npx|pnpx|bunx|yarn\s+dlx|pnpm\s+dlx)\s+(.*\s)?(rimraf|del-cli)(\s|$)
+
+# Recursive delete from scripting languages
+python shutil.rmtree :: \bshutil\.rmtree\b
+python directory removal :: \b(os\.removedirs|os\.rmdir)\b|\.rmdir\(
+node recursive rm :: \b(rm|rmdir)(Sync)?\(.*\brecursive\b
+perl rmtree :: \b(rmtree|remove_tree)\b
+ruby FileUtils remove :: \bFileUtils\.(rm_r|rm_rf|remove_dir|remove_entry|rmtree|rm_f)\b
+rust remove_dir_all :: \bremove_dir(_all)?\b
+go RemoveAll :: \bos\.RemoveAll\b
+
+# Windows
+powershell Remove-Item -Recurse :: (?i)^(remove-item|ri|del|erase|rd|rmdir)\s+(.*\s)?-r(ecurse)?\b
+cmd rd /s :: (?i)^(rd|rmdir)\s+(.*\s)?/s\b
+cmd del /s :: (?i)^(del|erase)\s+(.*\s)?/s\b
+
+# Disk and filesystem wiping
+make filesystem :: ^mkfs(\.\w+)?(\s|$)
+dd onto a device :: ^dd\s.*\bof=/dev/
+shred :: ^shred(\s|$)
+wipefs :: ^wipefs(\s|$)
+redirect onto a block device :: >\s*/dev/(sd[a-z]|nvme\d|hd[a-z]|vd[a-z]|xvd[a-z]|mmcblk\d|disk\d)
+
+# Common ways around this list
+decoded payload run in a shell :: (base64\s+(-d|-D|--decode)|xxd\s+(-r|-revert)|openssl\s+(enc\s+)?-d\b).*\b(sh|bash|zsh|dash|ksh|eval|source)\b
+shell run on a decoded payload :: \b(sh|bash|zsh|dash|ksh|eval|source)\b.*(base64\s+(-d|-D|--decode)|xxd\s+(-r|-revert))

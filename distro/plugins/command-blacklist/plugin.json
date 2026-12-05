@@ -1,0 +1,5 @@
+{
+  "name": "command-blacklist",
+  "version": "0.1.0",
+  "description": "Blocks shell commands that remove directories, delete recursively or wipe disks. Rules live in blacklist.txt."
+}
