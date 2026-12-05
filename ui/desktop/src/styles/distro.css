@@ -340,11 +340,104 @@
   box-shadow: var(--shadow-sm);
 }
 
+/* The bottom-right corner is cut at 60°, pointing back at the sender. */
 [data-theme='void'] .user-message-bubble {
   background-color: var(--color-background-tertiary);
   color: var(--color-text-primary);
   border: 1px solid var(--color-border-secondary);
+  border-radius: 12px 12px 8px 12px / 12px 12px 13.9px 12px;
+  corner-shape: round round bevel round;
   box-shadow: var(--shadow-sm);
+}
+
+/* ─── Chat ───────────────────────────────────────────────────────────────── */
+
+[data-theme='void'] [data-slot='chat-input-card'] {
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+/* Send turns mint once there is something to send; Stop stays tertiary. */
+[data-theme='void']
+  [data-slot='button'][data-shape='round']:has(> svg[data-glyph='arrow-up']):not(:disabled) {
+  background-color: var(--color-background-inverse);
+  color: var(--color-text-inverse);
+  box-shadow:
+    var(--shadow-sm),
+    0 0 16px 0 var(--neu-glow-accent);
+}
+
+/* Tool status: a regular hexagon on the tool glyph. */
+[data-theme='void'] [data-tool-status] {
+  top: -3px;
+  right: -4.5px;
+  width: 9.24px;
+  height: 8px;
+  border: 0;
+  border-radius: var(--shape-hex-tile);
+  corner-shape: bevel;
+  background-color: var(--color-text-tertiary);
+}
+[data-theme='void'] [data-tool-status='loading'] {
+  background-color: var(--color-ring-secondary);
+}
+[data-theme='void'] [data-tool-status='success'] {
+  background-color: var(--color-ring-primary);
+}
+[data-theme='void'] [data-tool-status='error'] {
+  background-color: var(--color-text-danger);
+}
+
+/* Tool-call sections open with Tri/disclosure, not a chevron. */
+[data-theme='void'] .goose-message-tool [data-slot='button'] > svg[data-glyph='chevron-right'] {
+  width: 8px;
+  height: 9px;
+  clip-path: var(--tri-right);
+  background-color: currentColor;
+  forced-color-adjust: none;
+}
+[data-theme='void'] .goose-message-tool [data-slot='button'] > svg[data-glyph='chevron-right'] > * {
+  display: none;
+}
+
+/* Sidebar rows are hex-pills (horizontal radius = row height × 0.2887). */
+[data-theme='void'] [data-slot='nav-row'] {
+  border-radius: 10.4px / 50%;
+  corner-shape: bevel;
+}
+[data-theme='void'] div[data-slot='nav-row'] {
+  border-radius: 9.24px / 50%;
+}
+
+[data-theme='void'] [data-orientation='vertical'] > .flex-1.rounded-full {
+  border-radius: 50% / 3px;
+  corner-shape: bevel;
+  background-color: var(--color-border-strong);
+}
+
+/* Tooltip pointer: a triangle in the tooltip's colour, not a rotated square. */
+[data-theme='void'] [data-slot='tooltip-content'] svg.rotate-45 {
+  width: 12px;
+  height: 6px;
+  rotate: none;
+  translate: 0 -1px;
+  background-color: transparent;
+  fill: var(--color-background-tertiary);
+}
+
+/* Room for the indicator triangle before the item's icon. */
+[data-theme='void']
+  :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-label']):not([data-inset]) {
+  padding-left: 14px;
+}
+
+/* Diagnostics: primary action and warning colour from the theme. */
+[data-theme='void'] .distro-facet [data-slot='button'].bg-slate-600 {
+  background-color: var(--color-background-inverse);
+  color: var(--color-text-inverse);
+}
+[data-theme='void'] .distro-facet .text-orange-500 {
+  color: var(--color-text-warning);
 }
 
 /* Launcher: the seed mark sits before the query, pointing into it. */
@@ -542,9 +635,13 @@
   [data-theme='void']
     :is([data-highlighted], [aria-current='page'], [data-state='checked'])::before,
   [data-theme='void'] [role='tab'][data-state='active']::after,
-  [data-theme='void'] :where(.prose) :where(ul > li)::before {
+  [data-theme='void'] :where(.prose) :where(ul > li)::before,
+  [data-theme='void'] .goose-message-tool [data-slot='button'] > svg[data-glyph='chevron-right'] {
     background-color: CanvasText;
     forced-color-adjust: none;
+  }
+  [data-theme='void'] [data-tool-status] {
+    border: 1px solid CanvasText;
   }
 }
 

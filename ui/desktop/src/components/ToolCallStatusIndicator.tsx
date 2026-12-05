@@ -43,6 +43,7 @@ export const ToolCallStatusIndicator: React.FC<ToolCallStatusIndicatorProps> = (
         className
       )}
       aria-label={intl.formatMessage(i18n.toolStatus, { status })}
+      data-tool-status={status}
     />
   );
 };

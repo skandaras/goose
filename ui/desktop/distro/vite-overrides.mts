@@ -8,7 +8,8 @@
  *   resolve to a generated module exporting the glyph under both the default
  *   export and the file's name, sized like the original SVG.
  * - The goose loading animations (AnimatedIcons, FlyingBird) resolve to the
- *   triangle presence mark in src/distro/Presence.tsx.
+ *   triangle presence mark in src/distro/Presence.tsx, Expand to the disclosure
+ *   triangle, and Stop and GPSIcon to glyphs.
  *
  * Used by vite.renderer.config.mts and vitest.config.ts.
  */
@@ -27,11 +28,18 @@ const localIconDirs = [
 ];
 
 const presenceModule = JSON.stringify(path.join(desktop, 'src/distro/Presence.tsx'));
+const glyphImportLine = `import { createGlyph } from ${JSON.stringify(glyphModule)};`;
 const fileOverrides: Record<string, string> = {
   [path.join(desktop, 'src/components/AnimatedIcons.tsx')]:
     `export { default } from ${presenceModule};`,
   [path.join(desktop, 'src/components/FlyingBird.tsx')]:
     `export { StreamingPresence as default } from ${presenceModule};`,
+  [path.join(desktop, 'src/components/ui/Expand.tsx')]:
+    `export { default } from ${JSON.stringify(path.join(desktop, 'src/distro/Disclosure.tsx'))};`,
+  [path.join(desktop, 'src/components/ui/Stop.tsx')]:
+    `${glyphImportLine}\nexport default createGlyph('square', 'Stop', 24);`,
+  [path.join(desktop, 'src/components/ui/icons.tsx')]:
+    `${glyphImportLine}\nexport const GPSIcon = createGlyph('globe', 'GPSIcon', 16);`,
 };
 
 const LUCIDE_ID = '\0distro:lucide-react';

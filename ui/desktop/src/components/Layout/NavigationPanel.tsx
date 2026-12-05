@@ -110,6 +110,7 @@ const NavRow: React.FC<NavRowProps> = ({ item, active, onClick }) => {
       onClick={onClick}
       className={navItemClass(active)}
       aria-current={active ? 'page' : undefined}
+      data-slot="nav-row"
     >
       <Icon className="w-5 h-5 flex-shrink-0 text-text-secondary" />
       <span className="text-left flex-1 truncate">{getNavItemLabel(item, intl)}</span>
@@ -202,6 +203,7 @@ const SessionRow: React.FC<SessionRowProps> = ({
         <div
           onClick={() => !isEditing && onClick()}
           aria-current={active ? 'page' : undefined}
+          data-slot="nav-row"
           className={cn(
             'flex items-center gap-2 px-3 py-1.5 rounded-full cursor-pointer text-sm',
             'hover:bg-background-tertiary/60 transition-colors',

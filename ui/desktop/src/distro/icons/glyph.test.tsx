@@ -4,6 +4,9 @@ import { ChevronDown, Wallet, X, XIcon } from 'lucide-react';
 import Close from '../../components/icons/Close';
 import { Gear } from '../../components/icons/Gear';
 import { Terminal } from '../../components/icons/toolcalls';
+import Expand from '../../components/ui/Expand';
+import { GPSIcon } from '../../components/ui/icons';
+import Stop from '../../components/ui/Stop';
 import data from './glyphs.json';
 
 const glyphOf = (ui: React.ReactElement) =>
@@ -24,6 +27,14 @@ describe('glyph swap-in', () => {
     expect(glyphOf(<Close />)).toBe('x');
     expect(glyphOf(<Gear />)).toBe('settings');
     expect(glyphOf(<Terminal />)).toBe('terminal');
+  });
+
+  it('replaces Stop, GPSIcon and Expand', () => {
+    expect(glyphOf(<Stop />)).toBe('square');
+    expect(glyphOf(<GPSIcon size={12} />)).toBe('globe');
+    expect(glyphOf(<Expand size={3} isExpanded={false} />)).toBe('disclosure');
+    const open = render(<Expand size={3} isExpanded />).container.querySelector('svg')!;
+    expect(open.classList).toContain('rotate-90');
   });
 
   it('keeps lucide’s props and class names', () => {

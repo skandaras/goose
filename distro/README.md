@@ -77,7 +77,10 @@ Keep this table current. Each edit should stay small, so upstream merges stay ea
 | `ui/desktop/src/components/settings/app/AppSettingsSection.tsx` | Hide the theme card | One theme, so no picker |
 | `ui/desktop/src/components/ui/button.tsx` | `data-variant`, `data-shape` | Hooks for `distro.css` |
 | `ui/desktop/src/components/ui/input.tsx`, `ui/desktop/src/components/ui/switch.tsx` | `data-slot` attributes | Hooks for `distro.css` |
-| `ui/desktop/src/components/Layout/NavigationPanel.tsx` | `aria-current` on the active item | Triangle indicator, and screen readers |
+| `ui/desktop/src/components/Layout/NavigationPanel.tsx` | `aria-current` on the active item; `data-slot="nav-row"` | Triangle indicator and hex-pill rows, and screen readers |
+| `ui/desktop/src/components/ChatInputCard.tsx` | `data-slot="chat-input-card"` | Hook for `distro.css` |
+| `ui/desktop/src/components/ToolCallStatusIndicator.tsx` | `data-tool-status` | Hexagon status mark |
+| `ui/desktop/src/components/ui/Diagnostics.tsx` | `distro-facet` class | Facet shape, like the other dialogs |
 | `ui/desktop/src/styles/main.css` | `@import './distro.css'` | Theme layer |
 | `ui/desktop/vite.renderer.config.mts`, `ui/desktop/vitest.config.ts` | Add `distroOverrides()` | Glyph icon swap |
 | `ui/desktop/src/App.test.tsx`, `ui/desktop/src/acp/__tests__/sessionNotificationAdapter.test.ts`, `ui/desktop/src/components/ToolCallConfirmation.test.tsx` | Cover the reason and the launcher | Tests for the changes above |

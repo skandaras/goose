@@ -1,12 +1,14 @@
 /**
  * Renders the restyled primitives under the Void theme for screenshots and the
- * axe scan (distro/scripts/check-void-harness.mjs). Not part of the app build.
+ * axe scan (distro/harness/check.mjs). Not part of the app build.
  */
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { IntlProvider } from 'react-intl';
 import {
+  ArrowUp,
   ChevronDown,
+  ChevronRight,
   Copy,
   FolderOpen,
   MessageSquareText,
@@ -34,6 +36,10 @@ import ToolCallConfirmation from '../../src/components/ToolCallConfirmation';
 import type { ActionRequired } from '../../src/types/message';
 import LoadingGoose from '../../src/components/LoadingGoose';
 import { ChatState } from '../../src/types/chatState';
+import { ChatInputCard } from '../../src/components/ChatInputCard';
+import { ToolIconWithStatus } from '../../src/components/ToolCallStatusIndicator';
+import { Terminal } from '../../src/components/icons/toolcalls';
+import Stop from '../../src/components/ui/Stop';
 
 applyThemeTokens('void');
 
@@ -120,7 +126,8 @@ function Harness() {
                 <button
                   key={label as string}
                   aria-current={active ? 'page' : undefined}
-                  className={`flex items-center gap-3 px-3 py-2 text-sm rounded-lg ${active ? 'bg-background-tertiary' : 'hover:bg-background-tertiary/60'}`}
+                  data-slot="nav-row"
+                  className={`flex items-center gap-3 px-3 py-2 text-sm rounded-full ${active ? 'bg-background-tertiary' : 'hover:bg-background-tertiary/60'}`}
                 >
                   <I className="w-5 h-5 text-text-secondary" />
                   {label as string}
@@ -166,6 +173,58 @@ function Harness() {
             />
           </form>
         </div>
+      </Section>
+
+      <Section title="Chat">
+        <div className="flex justify-end">
+          <div className="user-message-bubble flex bg-text-primary text-background-primary rounded-xl py-2.5 px-4 text-sm">
+            Why does the launcher flash white before it paints?
+          </div>
+        </div>
+        <div className="goose-message-tool flex flex-col gap-2 w-[560px]">
+          {(['loading', 'success', 'error', 'pending'] as const).map((status) => (
+            <div
+              key={status}
+              className="w-full text-sm rounded-lg overflow-hidden border border-border-primary"
+            >
+              <Button
+                variant="ghost"
+                className="group w-full flex justify-between items-center pr-2 rounded-none"
+              >
+                <span className="flex items-center gap-2 text-sm">
+                  <ToolIconWithStatus ToolIcon={Terminal} status={status} />
+                  pnpm test ({status})
+                </span>
+                <ChevronRight className={status === 'success' ? 'rotate-90' : ''} />
+              </Button>
+            </div>
+          ))}
+        </div>
+        <ChatInputCard className="w-[760px]">
+          <div className="flex flex-col p-4 gap-2">
+            <p className="px-3 pt-3 text-sm text-text-secondary">Ask goose anything…</p>
+            <div className="flex justify-end gap-2">
+              <Button
+                size="sm"
+                shape="round"
+                variant="ghost"
+                aria-label="Stop"
+                className="bg-background-tertiary text-text-primary"
+              >
+                <Stop />
+              </Button>
+              <Button
+                size="sm"
+                shape="round"
+                variant="ghost"
+                aria-label="Send"
+                className="bg-background-tertiary text-text-primary"
+              >
+                <ArrowUp className="w-4 h-4" strokeWidth={2.25} />
+              </Button>
+            </div>
+          </div>
+        </ChatInputCard>
       </Section>
 
       <Section title="Prose">
